@@ -8,6 +8,8 @@
 
 ## Ponto de retomada — 2026-11-12
 
+**Atualização de retomada — 2026-11-28:** o detalhamento de “Chamados por técnico” foi encerrado e a matriz de permissões está em construção. O autor aprovou os critérios de administração de cadastros, consulta à base de conhecimento, preparação, publicação e retirada de artigos e download de backups. Também aprovou a consolidação das permissões de transferência de ativos e de retificação de localização. Retomar a matriz a partir das ações ainda não cobertas, usando as decisões registradas nas respectivas seções. O plano técnico continua em construção.
+
 **Atualização de retomada — 2026-11-25:** o autor confirmou que o trabalho continua apenas na documentação e pediu prosseguir com `egm-draft`. O escopo funcional de “Chamados por técnico” está aprovado e registrado ao final deste documento. O autor escolheu consulta periódica para atualizar o quadro. O ciclo de consulta foi aprovado. O intervalo escolhido é de 10 segundos após cada consulta. O autor escolheu suspender consultas em abas ocultas e atualizar ao retornar. O prazo máximo de cada consulta é de 20 segundos. As esperas após falhas consecutivas são de 10, 20, 40 e 60 segundos, mantendo 60 nas seguintes. Os critérios de aceite da atualização foram aprovados. O autor escolheu permitir mostrar ou ocultar colunas de técnicos ativos sem cartões. O padrão inicial escolhido é mostrar essas colunas. A preferência será salva na conta do técnico pelo serviço Atendimento. Se o salvamento da preferência não for confirmado, manter a escolha na tela com aviso. Se a leitura da preferência falhar, mostrar colunas vazias provisoriamente, com aviso e alternância liberada, sem salvar o padrão automaticamente. A recuperação da leitura será automática, com prazo de 20 segundos e esperas de 10, 20, 40 e 60 segundos, suspensa em aba oculta e encerrada após leitura válida. Em sessões diferentes, prevalece a última gravação aceita pelo servidor. Os critérios de apresentação e preferência foram aprovados. Continuar pelo contrato de gravação, depois pelos participantes desativados e pelo contrato de consulta. As pendências anteriores continuam abertas; esta retomada não aprova nem encerra as demais seções.
 
 Continuar com a skill `egm-draft`, usando este documento e `concepts_brief.md`. O autor pediu salvar e sincronizar o trabalho para continuar em outro computador. Não há autorização de implementação nem aprovação do plano técnico completo. Problema, objetivos, aprovação documental, interface e publicação, banco e implantação, anexos e retenção, backup e limitação por IP possuem aprovações parciais registradas nas respectivas seções.
@@ -4097,6 +4099,116 @@ O autor escolheu a opção B. A mesma permissão autoriza criar formulários, ed
 4. Para abrir um chamado usando um formulário interno, verificar a associação da conta aos grupos autorizados para aquele formulário. Administrar o formulário e usá-lo para abrir chamados são acessos avaliados separadamente.
 
 O autor aprovou os critérios de configuração e publicação de formulários.
+
+### Administração de cadastros — permissão conjunta
+
+Alterar os campos de um tipo de cadastro pode afetar formulários que usam esse tipo como fonte. Alterar um registro tem alcance mais restrito, mas desativá-lo pode retirar uma opção de novas aberturas. Em ambas as opções, o servidor verifica a concessão por grupo, preserva as referências históricas e aplica a permissão específica já aprovada para retificar a localização de um ativo.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Separar configuração dos tipos e manutenção dos registros | Uma concessão permite criar tipos e definir seus campos. Outra permite cadastrar, editar e desativar registros, conforme as regras de cada cadastro. | A equipe pode manter setores e equipamentos sem alterar a estrutura usada pelos formulários. Um grupo que execute as duas funções precisa das duas concessões. |
+| B — Conceder configuração e manutenção juntas | Uma única concessão permite criar tipos, definir campos e manter os registros, conforme as regras de cada cadastro. | Reduz a configuração quando a mesma equipe executa as duas funções. Qualquer grupo autorizado a manter registros também poderá alterar a estrutura usada pelos formulários. |
+
+O autor escolheu a opção B. A mesma permissão por grupo autoriza criar tipos de cadastro, definir seus campos e criar, editar e desativar registros conforme as regras de cada cadastro. A retificação da localização de um ativo continua sujeita à concessão específica já definida.
+
+### Administração de cadastros — critérios de aceite aprovados
+
+1. Uma conta ativa com a permissão pode criar tipos, definir campos e manter registros dentro das regras de cada cadastro. O servidor recusa essas ações quando falta a permissão, inclusive em chamadas diretas à API.
+2. Após a desativação de um registro, ele deixa de ser uma opção válida para novas aberturas. Se tiver sido selecionado antes da desativação, o envio exige outra seleção e preserva os demais dados preenchidos. Chamados anteriores mantêm suas referências históricas.
+3. Alterações nos tipos e campos preservam a interpretação das respostas e referências registradas em chamados anteriores.
+4. Uma tentativa de retificar a localização de um ativo pela edição geral do cadastro é recusada. A retificação segue seu fluxo próprio e exige acesso ao ativo e a permissão específica.
+
+O autor aprovou os critérios de administração de cadastros e autorizou continuar a matriz de permissões.
+
+### Consulta à base de conhecimento — acesso para técnicos ativos
+
+A base de conhecimento fica em Atendimento e pode vincular artigos às soluções registradas nos chamados. A consulta a um artigo preserva as regras de acesso ao chamado de origem. Dados restritos do chamado continuam sujeitos à autorização correspondente, inclusive ao seguir um vínculo. Autoria, revisão e publicação permanecem em aberto.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Disponibilizar a consulta a todos os técnicos ativos | Toda conta técnica ativa e autenticada pode consultar os artigos disponibilizados para a equipe. | Facilita o acesso às soluções. A consulta à base como um todo fica disponível para todos os grupos da equipe. |
+| B — Exigir permissão de consulta por grupo | Somente contas técnicas ativas com a concessão podem consultar os artigos, inclusive pela busca e por links diretos. | Permite limitar a consulta a grupos específicos. Novos grupos precisam receber a concessão para acessar a base. |
+
+O autor escolheu a opção A. Toda conta técnica ativa e autenticada pode consultar os artigos disponibilizados para a equipe. O acesso ao chamado de origem continua sujeito às permissões do chamado.
+
+### Consulta à base de conhecimento — critérios de aceite aprovados
+
+1. Uma conta técnica ativa e autenticada pode buscar e abrir artigos disponibilizados para a equipe, independentemente do grupo. A mesma regra vale para acesso por link direto.
+2. O servidor recusa a consulta quando a conta estiver desativada ou a sessão for inválida, inclusive em chamadas diretas à API.
+3. Quando um artigo estiver vinculado a um chamado, o servidor verifica a permissão antes de entregar dados restritos do chamado em resultados de busca, prévias ou na abertura do vínculo. Quem puder consultar o artigo e não tiver acesso ao chamado continua podendo ler o conteúdo disponibilizado para a equipe.
+
+O autor aprovou os critérios de consulta à base de conhecimento e autorizou continuar a matriz de permissões.
+
+### Preparação e publicação de artigos — permissão conjunta
+
+Publicar disponibiliza o artigo a todos os técnicos ativos. Quando um artigo se basear na solução de um chamado, o texto disponibilizado à equipe precisa respeitar as restrições de acesso aos dados do chamado. Em ambas as opções, Atendimento verifica as permissões no servidor. A decisão trata das concessões por grupo. O processo de revisão e as regras para versões de artigos serão detalhados depois.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Separar preparação e publicação | Uma permissão autoriza criar e editar artigos em preparação. Outra autoriza publicar. O mesmo grupo pode receber as duas. | Permite delegar a escrita sem conceder publicação. A publicação depende de alguém com a concessão correspondente e a separação por si só não exige revisão por outra pessoa. |
+| B — Conceder preparação e publicação juntas | Uma única permissão autoriza criar, editar e publicar artigos. | Simplifica a configuração quando a mesma equipe escreve e publica. Todo grupo autorizado a preparar artigos também pode disponibilizá-los à equipe. |
+
+O autor escolheu a opção B. Uma única permissão por grupo autoriza criar artigos, editar conteúdo em preparação e publicar. Atendimento verifica a concessão em cada ação. O processo de revisão e as regras de versionamento permanecem em aberto.
+
+### Preparação e publicação de artigos — critérios de aceite aprovados
+
+1. Uma conta técnica ativa, com sessão válida e a concessão, pode criar, editar e publicar artigos conforme as regras de publicação. Atendimento recusa essas ações quando a concessão estiver ausente, inclusive por acesso direto à API.
+2. Um artigo em preparação fica fora dos resultados de busca e da consulta geral da equipe. Após a publicação, os técnicos ativos podem consultá-lo pelas regras já aprovadas.
+3. Ao vincular um artigo à solução de um chamado, preservar a autorização do chamado para consultar seus dados restritos. Disponibilizar à equipe apenas o conteúdo do artigo destinado a esse público.
+
+O autor aprovou os critérios de preparação e publicação de artigos e autorizou continuar a matriz de permissões.
+
+### Retirada de artigos da consulta da equipe — incluída na permissão de publicação
+
+Uma retirada pode ser necessária quando um artigo apresenta uma orientação incorreta ou expõe dados restritos. Também pode interromper a consulta a uma solução que a equipe ainda utiliza. A decisão trata da permissão para retirar um artigo publicado. O tratamento do histórico, dos vínculos e da republicação permanece por detalhar.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Incluir a retirada na permissão de publicação | Quem pode criar, editar e publicar artigos também pode retirá-los da consulta da equipe. | A equipe que publica pode interromper rapidamente a exposição de um artigo problemático. Essa equipe também pode retirar artigos publicados por outros autores. |
+| B — Exigir permissão própria para retirar artigos | Uma concessão por grupo autoriza a retirada. Um grupo pode receber essa concessão junto com a de publicação. | Permite delegar a retirada a um grupo específico. Um técnico que detectar um problema pode precisar acionar outra pessoa, mesmo que possa publicar artigos. |
+
+O autor escolheu a opção A. A mesma permissão por grupo autoriza criar, editar, publicar e retirar artigos. Um técnico com essa concessão pode retirar artigos publicados por outros autores. Atendimento verifica a autorização no momento da retirada.
+
+### Retirada de artigos — critérios de aceite aprovados
+
+1. Uma conta técnica ativa, com sessão válida e permissão de publicação, pode retirar um artigo publicado, inclusive quando outra pessoa o publicou.
+2. Atendimento recusa a retirada quando falta a permissão, inclusive em chamadas diretas à API. Nessa situação, o artigo continua disponível para a equipe.
+3. Após a retirada, o artigo deixa de aparecer na busca geral e de estar disponível para consulta geral por link direto ou a partir de um chamado vinculado. O tratamento do histórico, dos vínculos e da republicação permanece por detalhar.
+
+O autor aprovou os critérios de retirada de artigos e autorizou continuar a matriz de permissões.
+
+### Transferência de ativos e retificação de localização — consolidação aprovada
+
+| Ação | Autorização verificada no servidor | Condição da ação |
+| --- | --- | --- |
+| Marcar anexo como inválido ou substituído | Técnico autenticado com acesso vigente ao chamado de transferência. | Após a conclusão, exige reabertura documental. Preservar o arquivo e registrar a marcação conforme o fluxo aprovado. |
+| Reabrir para correção documental | Técnico autenticado com acesso vigente ao chamado de transferência. | Permitido após a conclusão, sem limite de prazo. Registrar a finalidade documental e preservar a movimentação original. |
+| Cancelar a transferência | Técnico autenticado com acesso vigente ao chamado de transferência. | Exigir justificativa e aceitar somente antes do início das atualizações de localização. |
+| Solicitar a conclusão da transferência | Técnico autenticado com acesso vigente ao chamado de transferência. | Exigir documento assinado vigente e aplicar as condições de execução. A conclusão depende da confirmação de todos os itens. Em reabertura documental, a nova conclusão preserva a movimentação original. |
+| Retificar a localização diretamente no cadastro | Técnico autenticado com acesso ao ativo e permissão específica de retificação concedida por grupo. | Aplicar o fluxo próprio de retificação. O servidor recusa alterações de localização pela edição geral. |
+
+Nas quatro ações sobre o chamado de transferência, o acesso vigente é suficiente quanto à autorização. Cada ação continua sujeita às condições da tabela. As regras acima consolidam as decisões específicas do fluxo de transferência.
+
+O autor aprovou esta consolidação e autorizou continuar a matriz de permissões.
+
+### Download de backups — permissão administrativa específica
+
+O download já está restrito a administradores. Em ambas as opções, o servidor verifica a sessão, a conta ativa e a autorização a cada solicitação, mantém os arquivos fora de diretórios públicos e registra o download no histórico administrativo sem expor conteúdo ou credenciais.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Exigir uma permissão própria para backup | Conceder o download apenas aos grupos administrativos que receberem a permissão específica. | Permite limitar a cópia dos dados a quem responde pelos backups. A instalação precisa atribuir explicitamente essa concessão aos responsáveis. |
+| B — Incluir o download na permissão de administrar grupos e permissões | A concessão existente também autoriza baixar backups. | Usa uma concessão existente. Toda conta autorizada a administrar grupos poderá obter uma cópia dos dados do backup. |
+
+O autor escolheu a opção A. O download exige a permissão administrativa específica de backup, concedida por grupo. A permissão de administrar grupos, por si só, é insuficiente para baixar os arquivos.
+
+### Download de backups — critérios de aceite aprovados
+
+1. Uma conta ativa com sessão válida e a permissão específica pode baixar um backup disponível. O servidor verifica essas condições a cada solicitação.
+2. O servidor recusa solicitações sem a concessão, inclusive de contas que podem administrar grupos. Conhecer o endereço ou o identificador do arquivo é insuficiente para obtê-lo. Os arquivos ficam fora de diretórios públicos.
+3. Registrar o download no histórico administrativo, identificando a conta, o backup e o instante da ação, sem registrar o conteúdo do arquivo ou credenciais.
+
+O autor aprovou os critérios de download de backups e autorizou continuar a matriz de permissões.
 
 ## Referências
 
