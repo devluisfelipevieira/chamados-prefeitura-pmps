@@ -8,6 +8,8 @@
 
 ## Ponto de retomada — 2026-11-12
 
+**Atualização de retomada — 2026-11-30:** o autor aprovou as consolidações e os critérios acrescentados à matriz nesta sessão: consulta aos cadastros e ativos por permissão própria; alteração de categoria junto à permissão de prioridade; aprovações documentais e intervenção administrativa vinculada à administração de grupos; revisão de itens bloqueados e abertura de transferências; edição de itens antes do processamento vinculada ao registro técnico e fechamento; consulta interna de envios; vínculos de computadores; e edição e decisão da mesma versão pelo avaliador designado. O autor solicitou enviar a documentação ao GitHub. Retomar pela identificação das ações ainda não cobertas e das demais pendências do plano técnico. A matriz e o plano técnico completos permanecem em construção, sem autorização de implementação.
+
 **Atualização de retomada — 2026-11-28:** o detalhamento de “Chamados por técnico” foi encerrado e a matriz de permissões está em construção. O autor aprovou os critérios de administração de cadastros, consulta à base de conhecimento, preparação, publicação e retirada de artigos e download de backups. Também aprovou a consolidação das permissões de transferência de ativos e de retificação de localização. Retomar a matriz a partir das ações ainda não cobertas, usando as decisões registradas nas respectivas seções. O plano técnico continua em construção.
 
 **Atualização de retomada — 2026-11-25:** o autor confirmou que o trabalho continua apenas na documentação e pediu prosseguir com `egm-draft`. O escopo funcional de “Chamados por técnico” está aprovado e registrado ao final deste documento. O autor escolheu consulta periódica para atualizar o quadro. O ciclo de consulta foi aprovado. O intervalo escolhido é de 10 segundos após cada consulta. O autor escolheu suspender consultas em abas ocultas e atualizar ao retornar. O prazo máximo de cada consulta é de 20 segundos. As esperas após falhas consecutivas são de 10, 20, 40 e 60 segundos, mantendo 60 nas seguintes. Os critérios de aceite da atualização foram aprovados. O autor escolheu permitir mostrar ou ocultar colunas de técnicos ativos sem cartões. O padrão inicial escolhido é mostrar essas colunas. A preferência será salva na conta do técnico pelo serviço Atendimento. Se o salvamento da preferência não for confirmado, manter a escolha na tela com aviso. Se a leitura da preferência falhar, mostrar colunas vazias provisoriamente, com aviso e alternância liberada, sem salvar o padrão automaticamente. A recuperação da leitura será automática, com prazo de 20 segundos e esperas de 10, 20, 40 e 60 segundos, suspensa em aba oculta e encerrada após leitura válida. Em sessões diferentes, prevalece a última gravação aceita pelo servidor. Os critérios de apresentação e preferência foram aprovados. Continuar pelo contrato de gravação, depois pelos participantes desativados e pelo contrato de consulta. As pendências anteriores continuam abertas; esta retomada não aprova nem encerra as demais seções.
@@ -4311,6 +4313,183 @@ O autor escolheu a opção A. O acesso vigente ao ativo autoriza a consulta ao s
 3. Antes de exibir uma intervenção ou outro dado de chamado vinculado, o servidor verifica se a conta tem acesso ao chamado correspondente. Em um ativo com chamados acessíveis e restritos, a lista e os detalhes exibem somente informações dos chamados acessíveis. Ao abrir um chamado por um vínculo do histórico, o servidor verifica novamente o acesso vigente.
 
 O autor aprovou os critérios de consulta ao histórico técnico de um ativo e autorizou continuar a matriz de permissões.
+
+### Consulta aos cadastros e ativos — permissão própria por grupo
+
+O histórico técnico já acompanha o acesso ao ativo, mas a matriz ainda precisa definir quem recebe esse acesso de consulta. A administração dos cadastros possui concessão própria; consultar não deve conceder edição. As opções abaixo tratam da consulta interna aos cadastros e ativos. A apresentação de opções nos formulários externos continua sujeita às regras próprias de exposição.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Permissão de consulta por grupo | Uma concessão própria permite consultar cadastros e ativos, sem autorizar sua administração. | Permite conceder leitura sem edição. Um técnico sem essa concessão não poderá abrir o cadastro ou o histórico do ativo, mesmo que consiga consultar um chamado vinculado. |
+| B — Consulta para todos os técnicos ativos | Toda conta técnica ativa e autenticada pode consultar cadastros e ativos. A edição continua exigindo a permissão de administração. | Facilita a consulta durante o atendimento. Não permite restringir a leitura dos cadastros internos a determinados grupos. |
+
+Em ambas as opções, o servidor verifica sessão, conta ativa e autorização vigente em cada consulta, inclusive por identificador. Consultar um ativo não concede acesso aos chamados vinculados: preservar a verificação de cada chamado antes de exibir seus dados no histórico.
+
+O autor escolheu a opção A. Uma permissão própria, concedida por grupo, autoriza consultar cadastros e ativos, sem conceder sua administração. O acesso ao chamado, por si só, não autoriza abrir o cadastro ou o histórico técnico de um ativo vinculado. A apresentação de opções nos formulários externos continua sujeita às regras próprias de exposição. Esta decisão não aprova a matriz completa.
+
+### Consulta aos cadastros e ativos — critérios de aceite aprovados
+
+1. Uma conta técnica ativa, com sessão válida e a permissão de consulta concedida por grupo, pode consultar cadastros e ativos. A consulta não autoriza criar, editar ou desativar registros.
+2. O servidor verifica a sessão, a conta ativa e a concessão vigente em cada consulta, inclusive por link direto ou chamada à API. Recusa a abertura do cadastro e do histórico técnico do ativo quando falta a concessão, mesmo que a conta tenha acesso a um chamado vinculado.
+3. Quem pode consultar o ativo também pode consultar seu histórico técnico, conforme a decisão já aprovada. Antes de exibir informações de um chamado vinculado nesse histórico, o servidor verifica o acesso ao chamado correspondente.
+4. A concessão de consulta interna não altera as regras de apresentação das opções de cadastros nos formulários externos nem autoriza expor os demais dados desses registros ao público.
+
+O autor aprovou os critérios de consulta aos cadastros e ativos e autorizou continuar a matriz de permissões.
+
+### Alteração da categoria efetiva do chamado — permissão compartilhada com prioridade
+
+O técnico pode confirmar ou alterar a categoria sugerida pelas respostas. A alteração preserva o formulário original, sua versão e suas respostas, conforme o fluxo aprovado. Falta definir qual concessão autoriza alterar a categoria efetiva. Em ambas as opções, exigir conta técnica ativa, sessão válida e acesso vigente ao chamado, verificar a autorização no servidor e preservar o histórico da reclassificação.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Permissão própria para alterar a categoria | Uma concessão por grupo autoriza a mudança da categoria efetiva. | Permite delegar classificação sem conceder alteração de prioridade. Os grupos que executam as duas ações precisam das duas concessões. |
+| B — Compartilhar a permissão de alterar prioridade | A concessão para alterar prioridade também autoriza mudar a categoria efetiva. | Reúne os ajustes de classificação em uma concessão. Não permite autorizar apenas uma dessas duas ações. |
+
+O autor escolheu a opção B. A concessão por grupo para alterar prioridade também autoriza mudar a categoria efetiva do chamado. Exigir acesso vigente ao chamado e aplicar as regras de preservação do formulário e de histórico já aprovadas. Esta decisão não aprova a matriz completa.
+
+### Alteração da categoria efetiva do chamado — critérios de aceite aprovados
+
+1. Uma conta técnica ativa, com sessão válida, acesso vigente ao chamado e a permissão de alterar prioridade pode alterar a categoria efetiva. A mesma concessão autoriza ambas as ações, sem exigir uma permissão adicional de reclassificação.
+2. O servidor verifica essas condições em cada alteração de categoria, inclusive em chamadas diretas à API. Sem a concessão ou sem acesso ao chamado, recusa a alteração e preserva a categoria vigente.
+3. A mudança preserva o formulário original, sua versão e suas respostas. Não exige outro formulário nem acrescenta automaticamente campos da nova categoria.
+4. Registrar a alteração no histórico, preservando a categoria anterior, a nova categoria, a autoria e o instante da ação. Alterar a categoria não altera automaticamente a prioridade; compartilhar a permissão não combina as duas alterações em uma única ação obrigatória.
+
+O autor aprovou os critérios de alteração da categoria efetiva e autorizou continuar a matriz de permissões.
+
+### Aprovações documentais — consolidação aprovada
+
+As regras abaixo consolidam as autorizações já escolhidas no fluxo de aprovação opcional de uma ação. Não criam permissão adicional para o avaliador nem atribuem privilégios por cargo superior.
+
+| Ação | Autorização verificada no servidor | Condições preservadas |
+| --- | --- | --- |
+| Editar a proposta e criar nova versão | Qualquer técnico com acesso vigente ao chamado. | Respeitar o bloqueio durante análise; preservar versões, autoria e decisões. A nova versão exige nova aprovação. |
+| Decidir a solicitação | Somente o outro técnico ativo atualmente designado como avaliador, com sessão válida. | Sem concessão específica de aprovação ou participação prévia obrigatória. Validar designação, versão atual e estado pendente; impedir autodesignação do autor. |
+| Trocar o avaliador | Autor técnico da solicitação ou administrador. | Somente enquanto pendente; exigir substituto ativo distinto do autor e invalidar as visualizações anteriores. Preservar o histórico. |
+| Cancelar a solicitação | Autor técnico da solicitação ou administrador. | Somente enquanto pendente; retirar a exigência documental sem registrar aprovação e encerrar as análises ativas. Preservar o histórico. |
+
+Na disputa entre decisão, cancelamento e troca, prevalece a primeira transição válida registrada no servidor, conforme o fluxo aprovado. A operação seguinte verifica o estado atualizado e recusa uma transição incompatível. Esta consolidação não define novas permissões para criar a solicitação nem resolve o alcance administrativo das intervenções; esses pontos continuam sujeitos ao detalhamento da matriz.
+
+O autor aprovou esta consolidação e autorizou continuar a matriz de permissões.
+
+### Intervenção administrativa nas aprovações documentais — incluída na administração de grupos
+
+O fluxo já permite ao autor técnico da solicitação trocar o avaliador ou cancelar uma solicitação pendente. Também prevê intervenção de administrador, mas a matriz precisa definir qual concessão autoriza essa intervenção sobre solicitações de outros autores. Criar uma solicitação já está autorizado a qualquer técnico com acesso ao chamado, sem participação obrigatória; essa regra não exige nova escolha.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Permissão administrativa própria | Uma concessão por grupo autoriza trocar o avaliador e cancelar solicitações pendentes de outros autores. | Permite delegar a intervenção sem conceder administração de grupos. Os responsáveis precisam receber essa concessão explicitamente. |
+| B — Incluir na administração de grupos e permissões | A concessão existente também autoriza essas intervenções administrativas. | Reaproveita a concessão existente. Toda conta autorizada a administrar grupos também poderá intervir nas solicitações pendentes. |
+
+Em ambas as opções, preservar a autorização do autor sobre sua própria solicitação e as condições do fluxo: estado pendente, substituto ativo distinto do autor, registro no histórico e invalidação das análises anteriores. A concessão administrativa não autoriza decidir no lugar do avaliador designado. O servidor verifica sessão, conta ativa e autorização vigente em cada intervenção.
+
+O autor escolheu a opção B. A concessão para administrar grupos e permissões também autoriza trocar o avaliador e cancelar solicitações documentais pendentes de outros autores. Não criar concessão separada para essas intervenções. Esta decisão não aprova a matriz completa.
+
+### Intervenção administrativa nas aprovações documentais — critérios de aceite aprovados
+
+1. Uma conta ativa, com sessão válida e a concessão para administrar grupos e permissões, pode trocar o avaliador ou cancelar uma solicitação documental de outro autor enquanto ela estiver pendente. O servidor verifica essas condições em cada intervenção, inclusive em chamadas diretas à API.
+2. Sem essa concessão, a conta não pode intervir administrativamente em solicitações de outros autores. O autor técnico continua podendo trocar o avaliador ou cancelar sua própria solicitação pendente, conforme o fluxo aprovado.
+3. Na troca, exigir outro técnico ativo distinto do autor da solicitação. Registrar autoria, data e hora e os avaliadores anterior e novo; encerrar as análises anteriores e impedir que as visualizações antigas decidam ou renovem o bloqueio.
+4. No cancelamento, retirar a exigência documental, encerrar as análises ativas e preservar proposta, versões e histórico. Não registrar aprovação nem autorização para executar a ação proposta.
+5. A permissão administrativa não autoriza decidir no lugar do avaliador. Somente o avaliador atualmente designado pode decidir, respeitando a versão atual e o estado pendente. Em ações concorrentes, prevalece a primeira transição válida registrada no servidor.
+
+O autor aprovou os critérios de intervenção administrativa nas aprovações documentais e autorizou continuar a matriz de permissões.
+
+### Revisão de item bloqueado em transferência — consolidação aprovada
+
+A consolidação anterior das transferências não incluiu a revisão de um item bloqueado por divergência de origem. O fluxo específico já autoriza essa revisão a qualquer técnico autenticado com acesso vigente ao chamado, sem participação obrigatória nem concessão adicional por grupo.
+
+1. O servidor exige conta técnica ativa, sessão válida e acesso vigente ao chamado para revisar o item. Verifica também que o item esteja bloqueado e sujeito à revisão prevista no fluxo de divergência de origem.
+2. A revisão pode corrigir a origem ou o destino conforme o fluxo aprovado, preservando os dados anteriores e a autoria no histórico. Não autoriza editar uma movimentação já confirmada para reaplicá-la.
+3. Preservar os resultados dos demais itens, inclusive atualizações já confirmadas. A autorização de revisão não confirma a transferência nem concede permissão de retificação direta da localização no cadastro.
+4. A conferência da documentação permanece interna. Não exigir automaticamente novo comprovante por alteração de origem ou destino nem vincular obrigatoriamente o arquivo à versão dos dados. Eventuais correções documentais preservam os arquivos anteriores e seguem as regras de marcação de anexos.
+
+O autor aprovou esta consolidação e autorizou continuar a matriz de permissões. As decisões do fluxo específico de transferência permanecem aplicáveis.
+
+### Edição dos itens antes do processamento da transferência — incluída no registro técnico e fechamento
+
+O fluxo já bloqueia a edição comum dos itens depois do início das atualizações de localização. Falta definir a autorização para essa edição antes do processamento: acrescentar ou remover itens, trocar o ativo e alterar origem ou destino. Preencher esses dados não altera a localização cadastrada; a atualização continua vinculada à conclusão, conforme o fluxo aprovado.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Autorizar pelo acesso ao chamado | Qualquer técnico com acesso vigente ao chamado pode editar os itens antes do processamento. | Mantém a colaboração com a mesma abrangência das ações de conclusão já aprovadas. Técnicos com acesso apenas de consulta também poderão alterar os dados da transferência. |
+| B — Exigir permissão própria de edição de transferências | Além do acesso ao chamado, exigir uma concessão por grupo para editar os itens antes do processamento. | Permite delegar a preparação dos dados a grupos específicos. Um técnico sem essa concessão pode continuar autorizado a solicitar a conclusão, mas dependerá de outro técnico para corrigir os itens previamente. |
+| C — Incluir no registro técnico e fechamento | Além do acesso ao chamado, exigir a concessão existente de registro técnico e fechamento por resolução. | Reaproveita uma concessão de atendimento. Para delegar somente a edição dos itens, será necessário conceder também registro técnico e fechamento de chamados comuns. |
+
+Em todas as opções, exigir conta técnica ativa e sessão válida, verificar a autorização no servidor e respeitar o bloqueio da edição comum após o início do processamento. A revisão específica de itens bloqueados mantém sua autorização já aprovada. Esta escolha não concede retificação direta de localização nem altera as condições para concluir a transferência.
+
+O autor escolheu a opção C. A concessão de registro técnico e fechamento por resolução também autoriza editar os itens da transferência antes do início do processamento, desde que o técnico tenha acesso vigente ao chamado. Não criar permissão separada para essa edição. Esta decisão não aprova a matriz completa.
+
+### Edição dos itens antes do processamento da transferência — critérios de aceite aprovados
+
+1. Uma conta técnica ativa, com sessão válida, acesso vigente ao chamado de transferência e a concessão de registro técnico e fechamento por resolução pode acrescentar ou remover itens, trocar o ativo e alterar origem ou destino antes do início do processamento das atualizações de localização.
+2. O servidor verifica essas condições em cada edição, inclusive em chamadas diretas à API. Sem acesso ao chamado ou sem a concessão, recusa a edição comum e preserva os dados existentes.
+3. Preencher ou editar os itens não altera a localização cadastrada dos ativos. A atualização permanece vinculada à conclusão da transferência, respeitando suas condições próprias. A concessão não autoriza retificação direta de localização no cadastro.
+4. Depois do início do processamento, o servidor recusa a edição comum de todos os itens, inclusive dos ainda não enviados a Inventário. A revisão específica de itens bloqueados por conflito continua permitida conforme sua autorização própria já aprovada, sem exigir esta concessão adicional.
+5. A autorização para solicitar a conclusão da transferência permanece baseada no acesso vigente ao chamado, conforme o fluxo aprovado. Um técnico sem a concessão de registro técnico e fechamento pode solicitar a conclusão quando as condições forem atendidas, mas não pode usar essa autorização para editar previamente os itens.
+
+O autor aprovou os critérios de edição dos itens antes do processamento da transferência e autorizou continuar a matriz de permissões.
+
+### Abertura de transferências — consolidação aprovada
+
+A abertura já foi definida no fluxo específico: usar somente o formulário interno próprio de transferência fornecido pelo sistema, com autorização pelos grupos associados. A matriz consolida essa regra sem criar nova permissão de abertura.
+
+1. Uma conta técnica ativa, com sessão válida e pertencente a um grupo autorizado a usar o formulário interno de transferência, pode utilizá-lo para abrir um chamado. O servidor verifica essa autorização no envio.
+2. Recusar a abertura quando a conta não pertencer a nenhum grupo autorizado, inclusive em chamada direta à API. Não disponibilizar esse formulário na abertura pública sem login.
+3. Poder consultar uma transferência existente, solicitar sua conclusão ou editar seus itens não concede, por si só, autorização para abrir outra transferência. A abertura continua dependendo dos grupos associados ao formulário.
+4. Poder configurar e publicar o formulário também não concede, por si só, autorização para usá-lo na abertura. A configuração mantém os campos e as regras obrigatórias de itens, origens, destinos, documentação e execução já aprovados.
+5. A autorização para preencher os dados na abertura decorre do acesso ao formulário interno. A edição posterior dos itens de um chamado existente segue a concessão de registro técnico e fechamento por resolução e o bloqueio após o início do processamento.
+
+O autor aprovou esta consolidação e autorizou continuar a matriz de permissões. As regras de consulta do chamado criado permanecem aplicáveis.
+
+### Consulta interna de envios — consolidação aprovada
+
+O fluxo de recuperação da confirmação já definiu uma permissão própria por grupo para verificar envios. A matriz consolida essa concessão e os limites dos resultados, sem ampliar a consulta aos chamados.
+
+1. Exigir conta técnica ativa, sessão válida e a permissão de consulta interna de envios para pesquisar pelo código de referência ou por nome, telefone e horário aproximado. O servidor verifica a autorização em cada consulta, inclusive em chamadas diretas à API.
+2. Ser técnico, participar do atendimento, poder consultar chamados ou conhecer o código não concede, por si só, autorização para verificar envios. A ausência de alguém autorizado não libera a consulta para outras contas.
+3. Nos resultados, permitir código de referência, horário, estado conhecido do envio, nome, telefone e setor, conforme o fluxo aprovado e a disponibilidade dos dados. Não incluir assunto, descrição, demais respostas, histórico ou anexos.
+4. A concessão não amplia o acesso ao chamado associado. Não oferecer atalho para chamado inacessível ao técnico; a consulta de seu conteúdo continua sujeita às permissões próprias.
+5. A busca não cria novo envio, não repete efeitos nem reinicia os prazos de recuperação. A ausência de resultado não comprova falha; dados semelhantes não autorizam escolher automaticamente uma correspondência. O código e os dados declarados não comprovam identidade.
+
+O autor aprovou esta consolidação e autorizou continuar a matriz de permissões. Persistência e retenção dos dados continuam sujeitas ao detalhamento do contrato, sem autorização para retenção indefinida.
+
+### Vínculos de computadores no chamado — consolidação aprovada
+
+As regras de associação manual já definem as autorizações abaixo. A permissão de consulta aos cadastros e ativos fornece o acesso ao computador exigido nas inclusões e substituições; não é necessária concessão adicional para gerir esses vínculos.
+
+| Ação | Autorização verificada no servidor | Limites preservados |
+| --- | --- | --- |
+| Associar manualmente ou acrescentar computador | Técnico autenticado e ativo, com acesso vigente ao chamado e ao computador selecionado. | Selecionar somente computadores ativos e respeitar o limite de vínculos. Não exigir participação no atendimento nem justificativa por patrimônio diferente do informado. |
+| Substituir computador vinculado | Técnico autenticado e ativo, com acesso vigente ao chamado e ao novo computador. | O substituto precisa estar ativo. Recusar a troca se for desativado antes da gravação, preservando o vínculo anterior. Não reativar automaticamente registros. |
+| Remover vínculo sem substituto | Técnico autenticado e ativo, com acesso vigente ao chamado. | Não exigir participação, permissão específica por grupo ou justificativa. A remoção não concede acesso ao cadastro do computador. |
+
+Verificar as autorizações em cada alteração, inclusive por chamada direta à API. Gerir o vínculo não autoriza editar, excluir ou reativar o cadastro do computador. Preservar o patrimônio informado e o resultado da consulta inicial, bem como o histórico das alterações. Não excluir nem transferir automaticamente registros técnicos ligados ao computador anterior.
+
+O autor aprovou esta consolidação e autorizou continuar a matriz de permissões. O tratamento das alterações concorrentes e dos registros técnicos permanece sujeito ao detalhamento já indicado no fluxo.
+
+### Edição da proposta pelo avaliador designado — edição e decisão permitidas
+
+O fluxo permite editar a proposta a qualquer técnico com acesso ao chamado e mantém a autoria original da solicitação mesmo quando outra pessoa cria uma versão. Também impede designar o próprio autor da solicitação como avaliador. Falta resolver a edição pelo avaliador designado: sem regra adicional, ele poderá decidir sobre uma versão que escreveu. As opções abaixo preservam o bloqueio de edição durante uma análise ativa e as decisões históricas.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Impedir edição pelo avaliador enquanto estiver designado | O avaliador pode registrar sua decisão e comentário, mas o servidor recusa sua edição da proposta enquanto mantiver a designação. Para que ele edite, uma pessoa autorizada precisa trocar o avaliador antes. | Separa a edição da avaliação. Uma correção pelo avaliador exige troca prévia, mesmo que seja pequena. |
+| B — Permitir edição e exigir outro avaliador para a nova versão | O avaliador com acesso ao chamado pode criar uma versão fora do bloqueio de análise. Essa versão fica pendente, sem avaliador habilitado a decidir, até que o autor da solicitação ou uma conta autorizada a intervir designe outro técnico ativo, distinto do autor da solicitação e do editor dessa versão. | Permite incorporar diretamente as correções. A análise fica parada até a nova designação; o sistema precisa impedir que o editor volte a ser habilitado para decidir essa mesma versão. |
+| C — Permitir edição e decisão pelo mesmo avaliador | O avaliador com acesso ao chamado pode editar fora do bloqueio de análise e, depois de conferir a nova versão, decidir sobre ela, mantendo a designação. | Evita troca de avaliador, mas permite que a pessoa autorize o texto que ela própria alterou. A autoria original da solicitação continua distinta, sem garantir revisão por outra pessoa da nova versão. |
+
+Em todas as opções, validar no servidor a versão atual, a designação e o estado pendente antes de decidir. A escolha não autoriza editar durante análise ativa nem transfere a autoria original da solicitação ou os direitos próprios de seu autor.
+
+O autor escolheu a opção C. O avaliador designado com acesso vigente ao chamado pode editar a proposta fora do bloqueio de análise e decidir sobre a nova versão após conferi-la. A edição mantém a designação e não exige avaliação por outra pessoa. Preservar no histórico a autoria da edição e a decisão vinculada à versão efetivamente avaliada. Esta decisão não aprova a matriz completa.
+
+### Edição da proposta pelo avaliador designado — critérios de aceite aprovados
+
+1. Uma conta técnica ativa, com sessão válida, designada como avaliadora e com acesso vigente ao chamado, pode editar a proposta quando não houver bloqueio de análise ativo. O servidor verifica essas condições e recusa edições durante o bloqueio, inclusive em chamadas diretas à API.
+2. A edição cria uma nova versão, preservando conteúdo, autoria, datas e decisões anteriores. Manter a autoria original da solicitação e a designação do avaliador. A autorização de uma versão anterior não se transfere ao texto alterado.
+3. O mesmo avaliador pode iniciar a análise da nova versão e registrar uma das quatro decisões já previstas, inclusive quando ele próprio tiver editado essa versão. Não exigir troca de avaliador ou aprovação adicional por outra pessoa.
+4. Antes de registrar a decisão, o servidor verifica conta ativa, sessão válida, designação vigente, versão atual e estado pendente, conforme o fluxo aprovado. Recusar decisões desatualizadas ou de avaliador substituído, preservando as decisões já válidas.
+5. O histórico identifica quem editou cada versão e quem decidiu sobre ela, com data e hora. A edição não transfere os direitos próprios do autor da solicitação para trocar o avaliador ou cancelar a pendência. Continua proibido designar o autor original como avaliador de sua própria solicitação.
+
+O autor aprovou os critérios de edição e decisão pelo avaliador designado e solicitou enviar a documentação ao GitHub.
 
 ## Referências
 
