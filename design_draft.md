@@ -4210,6 +4210,108 @@ O autor escolheu a opção A. O download exige a permissão administrativa espec
 
 O autor aprovou os critérios de download de backups e autorizou continuar a matriz de permissões.
 
+### Consulta ao histórico administrativo — permissão específica
+
+Os registros previstos para downloads de backups e mudanças na retenção de anexos identificam quem realizou cada ação. Se a autorização de consulta vier junto com a de administrar grupos, toda conta com essa concessão poderá consultar o histórico. Se a consulta tiver concessão própria, a instalação precisará atribuí-la a quem for responsável pela conferência.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Exigir permissão própria para consultar o histórico | Conceder a leitura por grupo, separadamente das permissões para executar as ações registradas ou administrar grupos. | Permite atribuir a consulta a uma equipe de conferência. Sem a concessão explícita, essa equipe não terá acesso aos registros. |
+| B — Incluir a consulta na administração de grupos e permissões | A concessão existente autoriza também a leitura do histórico administrativo. | Dispensa uma concessão adicional para quem administra grupos. Quem só precisar conferir registros terá de receber também o acesso à administração de grupos. |
+
+Em ambas as opções, o servidor verifica a sessão, a conta ativa e a autorização vigente em cada consulta ao histórico administrativo. Os registros de download são consultáveis conforme a opção escolhida, e o arquivo de backup continua sujeito à permissão específica de download.
+
+O autor escolheu a opção A. A consulta exige permissão própria, concedida por grupo. Administrar grupos, baixar backups ou alterar a retenção de anexos são ações avaliadas pelas suas respectivas permissões.
+
+### Consulta ao histórico administrativo — critérios de aceite aprovados
+
+1. Uma conta ativa com sessão válida e a permissão de consulta pode ler os registros administrativos, incluindo downloads de backups e alterações na retenção de anexos.
+2. O servidor verifica a sessão, a conta ativa e a concessão vigente em cada consulta. Recusa solicitações sem a concessão, inclusive chamadas diretas à API feitas por contas autorizadas a administrar grupos ou baixar backups.
+3. A consulta mostra os dados registrados sobre cada ação, preservando a proteção do conteúdo e das credenciais dos backups. Para baixar o arquivo identificado em um registro, o servidor exige a permissão específica de download.
+
+O autor aprovou os critérios de consulta ao histórico administrativo e autorizou continuar a matriz de permissões.
+
+### Alteração do prazo de retenção de anexos — incluída na administração de grupos
+
+Reduzir o prazo pode antecipar a exclusão de anexos de chamados já encerrados. Restaurar o prazo anterior não recupera arquivos que a limpeza já apagou. A alteração continua restrita a administradores. O servidor verifica a autorização antes de salvar, a interface informa o efeito da redução e o histórico registra quem alterou o prazo e os valores anterior e novo.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Exigir permissão administrativa própria | Conceder por grupo a alteração do prazo de retenção. | Permite delegar a configuração a quem responde pela retenção sem conceder administração de grupos. A equipe responsável precisa receber a concessão explicitamente. |
+| B — Incluir a alteração na administração de grupos e permissões | A concessão existente autoriza também alterar o prazo de retenção. | Reaproveita a configuração existente. Toda conta que administra grupos também poderá alterar o prazo e antecipar exclusões. |
+
+Em ambas as opções, qualquer técnico com acesso ao chamado continua podendo marcar ou desmarcar a preservação de um anexo, conforme o fluxo aprovado.
+
+O autor escolheu a opção B. A concessão para administrar grupos e permissões também autoriza alterar o prazo de retenção de anexos.
+
+### Alteração do prazo de retenção de anexos — critérios de aceite aprovados
+
+1. Uma conta ativa com sessão válida e a concessão para administrar grupos e permissões pode alterar o prazo. O servidor verifica essas condições ao salvar e recusa solicitações sem a concessão, inclusive chamadas diretas à API.
+2. Antes de salvar uma redução, a interface informa que ela também se aplica aos chamados já encerrados e pode antecipar exclusões. Após salvar, registrar no histórico administrativo a conta, a data e hora e os valores anterior e novo.
+3. A limpeza aplica o prazo vigente aos chamados encerrados, contado desde o último encerramento. Anexos de chamados abertos e anexos marcados para preservação por tempo indeterminado continuam protegidos da exclusão por prazo.
+4. Qualquer técnico com acesso ao chamado pode marcar ou desmarcar a preservação de seus anexos, conforme o fluxo aprovado.
+
+O autor aprovou os critérios de alteração do prazo de retenção e autorizou continuar a matriz de permissões.
+
+### Envio posterior de anexos em chamados comuns — acesso vigente ao chamado
+
+Enviar um anexo acrescenta conteúdo ao chamado e ocupa espaço de armazenamento. A decisão trata dos envios posteriores pelos técnicos em chamados comuns. Em todas as opções, o servidor exige conta técnica ativa, sessão válida e acesso ao chamado, verifica a autorização a cada envio e aplica os limites de quantidade, tamanho e formato previstos. O fluxo de transferência de ativos segue suas regras próprias.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Permitir o envio a qualquer técnico com acesso ao chamado | O acesso vigente ao chamado autoriza também o envio posterior de arquivos. | Facilita a colaboração. Técnicos que só precisariam consultar o chamado também poderão acrescentar arquivos. |
+| B — Incluir o envio na permissão de registro técnico e fechamento | Além do acesso ao chamado, exigir a concessão usada para registrar intervenções e fechar por resolução. | Mantém o envio com quem pode registrar o atendimento. Para delegar só o envio, seria preciso conceder também o registro técnico e o fechamento. |
+| C — Exigir permissão própria para enviar anexos | Além do acesso ao chamado, exigir uma concessão de envio atribuída por grupo. | Permite delegar o envio sem autorizar o fechamento. Os grupos que já registram intervenções precisarão receber a concessão separadamente. |
+
+O autor escolheu a opção A. Qualquer técnico com acesso vigente ao chamado comum pode acrescentar anexos nos envios posteriores previstos, inclusive quando seu acesso for apenas de consulta. A autorização para enviar arquivos é independente da permissão de registro técnico e fechamento.
+
+### Envio posterior de anexos em chamados comuns — critérios de aceite aprovados
+
+1. Uma conta técnica ativa com sessão válida e acesso vigente ao chamado pode enviar anexos conforme as condições do chamado. A autorização vale também para quem tem apenas a permissão de consulta ao chamado.
+2. O servidor verifica a sessão, a conta e o acesso a cada envio, inclusive em chamadas diretas à API. Se faltar autorização, recusa o envio sem disponibilizar os arquivos no chamado.
+3. O servidor aplica os formatos autorizados e o limite de até cinco arquivos de 10 MB cada por envio posterior. Os fluxos de abertura pública e transferência de ativos seguem suas respectivas regras.
+
+O autor aprovou os critérios de envio posterior de anexos e autorizou continuar a matriz de permissões.
+
+### Visualização e download de anexos em chamados comuns — acesso vigente ao chamado
+
+Os anexos podem conter informações além das que aparecem no texto do chamado. Em ambas as opções, o servidor exige conta técnica ativa, sessão válida e acesso vigente ao chamado a cada solicitação de visualização ou download. A abertura pública permite enviar arquivos, e a consulta aos arquivos exige autenticação. A decisão se aplica a chamados comuns.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Incluir os anexos na consulta ao chamado | O acesso vigente ao chamado permite visualizar e baixar os arquivos conforme o formato. | A equipe pode consultar o atendimento e seus arquivos com a mesma concessão. Todo técnico com acesso ao chamado pode obter uma cópia dos anexos. |
+| B — Exigir permissão própria para consultar anexos | Além do acesso ao chamado, exigir uma concessão por grupo para visualizar ou baixar arquivos. | Permite liberar a consulta ao texto para mais técnicos. Quem tiver apenas esse acesso poderá enviar um novo anexo conforme a regra de envio, mas precisará da concessão adicional para consultar o arquivo depois. |
+
+O autor escolheu a opção A. O acesso vigente ao chamado comum autoriza visualizar e baixar seus anexos disponíveis, conforme o formato.
+
+### Visualização e download de anexos em chamados comuns — critérios de aceite aprovados
+
+1. Uma conta técnica ativa com sessão válida e acesso vigente ao chamado pode visualizar imagens, tentar reproduzir vídeos e baixar os arquivos disponíveis. PDF, CSV, XLSX e XLS ficam disponíveis para download.
+2. O servidor verifica a sessão, a conta ativa, o vínculo do arquivo com o chamado e o acesso vigente a cada visualização ou download. A mesma regra vale para links diretos, inclusive quando a conta perdeu acesso ao chamado depois de obter o link.
+3. A abertura pública permite o envio dos anexos previstos. Solicitações anônimas de visualização ou download são recusadas, inclusive quando apresentam um endereço ou identificador conhecido.
+4. Se o navegador não conseguir reproduzir um vídeo disponível, a interface informa a indisponibilidade da reprodução e oferece o download conforme a mesma autorização.
+
+O autor aprovou os critérios de visualização e download de anexos e autorizou continuar a matriz de permissões.
+
+### Consulta ao histórico técnico de um ativo — acesso vigente ao ativo
+
+O histórico reúne intervenções registradas e alterações de hardware detectadas a partir do Wazuh. Um ativo pode estar vinculado a vários chamados, cada qual com suas próprias regras de consulta. Em ambas as opções, o servidor exige conta técnica ativa, sessão válida e acesso ao ativo. Ao mostrar informações de um chamado vinculado, também verifica o acesso a esse chamado. Essa verificação vale antes de incluir dados do chamado na lista do histórico ou em seus detalhes.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Incluir o histórico no acesso ao ativo | Quem pode consultar o ativo pode consultar seu histórico, respeitando o acesso a cada chamado vinculado. | Facilita a consulta durante o atendimento. Toda conta técnica com acesso ao ativo pode ver as alterações de hardware disponíveis. |
+| B — Exigir permissão própria para consultar o histórico | Além do acesso ao ativo, exigir uma concessão por grupo para acessar o histórico. | Permite disponibilizar o cadastro do ativo para mais técnicos. Quem precisar consultar intervenções e alterações de hardware pelo histórico também precisará dessa concessão. |
+
+O autor escolheu a opção A. O acesso vigente ao ativo autoriza a consulta ao seu histórico técnico. Cada chamado vinculado continua sujeito às suas regras de acesso.
+
+### Consulta ao histórico técnico de um ativo — critérios de aceite aprovados
+
+1. Uma conta técnica ativa com sessão válida e acesso ao ativo pode consultar seu histórico técnico, incluindo as alterações de hardware disponíveis a partir do Wazuh.
+2. O servidor verifica a sessão, a conta ativa e o acesso vigente ao ativo em cada consulta, inclusive por link direto ou chamada à API.
+3. Antes de exibir uma intervenção ou outro dado de chamado vinculado, o servidor verifica se a conta tem acesso ao chamado correspondente. Em um ativo com chamados acessíveis e restritos, a lista e os detalhes exibem somente informações dos chamados acessíveis. Ao abrir um chamado por um vínculo do histórico, o servidor verifica novamente o acesso vigente.
+
+O autor aprovou os critérios de consulta ao histórico técnico de um ativo e autorizou continuar a matriz de permissões.
+
 ## Referências
 
 - [Brief funcional e decisões atualizadas](./concepts_brief.md).
