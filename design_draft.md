@@ -8,6 +8,10 @@
 
 ## Ponto de retomada — 2026-11-12
 
+**Atualização de retomada — 2026-12-01:** o autor aprovou a matriz completa consolidada em [matriz_permissoes.md](./matriz_permissoes.md) e os blocos de autenticação SupriTI, execução e recuperação de estoque, validade de operações, permanência e regularização de operações vencidas, comunicação interna autenticada, identidade por hostname e vínculos Wazuh, comparação inicial de hardware e agenda e retenção de diferenças. Complementos posteriores de concessões estão registrados na matriz. O plano técnico completo continua em construção, sem autorização de implementação. O autor pediu enviar as atualizações ao GitHub para continuar depois.
+
+**Próxima decisão pendente:** corrigir vínculo entre diferença de hardware e chamado: A — retirar o vínculo ativo com histórico e retornar o evento sem outros vínculos à retenção original; B — invalidar o vínculo e preservar a evidência além dos 90 dias. Nenhuma opção foi escolhida. O autor já escolheu registro técnico e fechamento, com acesso ao chamado e à evidência, para criar o vínculo. Retomar nessa decisão sem repetir aprovações anteriores. Após isso, concluir os demais contratos Wazuh, as pendências de operação e os demais blocos descritos no mapa atualizado.
+
 **Atualização de retomada — 2026-11-30:** o autor aprovou as consolidações e os critérios acrescentados à matriz nesta sessão: consulta aos cadastros e ativos por permissão própria; alteração de categoria junto à permissão de prioridade; aprovações documentais e intervenção administrativa vinculada à administração de grupos; revisão de itens bloqueados e abertura de transferências; edição de itens antes do processamento vinculada ao registro técnico e fechamento; consulta interna de envios; vínculos de computadores; e edição e decisão da mesma versão pelo avaliador designado. O autor solicitou enviar a documentação ao GitHub. Retomar pela identificação das ações ainda não cobertas e das demais pendências do plano técnico. A matriz e o plano técnico completos permanecem em construção, sem autorização de implementação.
 
 **Atualização de retomada — 2026-11-28:** o detalhamento de “Chamados por técnico” foi encerrado e a matriz de permissões está em construção. O autor aprovou os critérios de administração de cadastros, consulta à base de conhecimento, preparação, publicação e retirada de artigos e download de backups. Também aprovou a consolidação das permissões de transferência de ativos e de retificação de localização. Retomar a matriz a partir das ações ainda não cobertas, usando as decisões registradas nas respectivas seções. O plano técnico continua em construção.
@@ -4490,6 +4494,700 @@ O autor escolheu a opção C. O avaliador designado com acesso vigente ao chamad
 5. O histórico identifica quem editou cada versão e quem decidiu sobre ela, com data e hora. A edição não transfere os direitos próprios do autor da solicitação para trocar o avaliador ou cancelar a pendência. Continua proibido designar o autor original como avaliador de sua própria solicitação.
 
 O autor aprovou os critérios de edição e decisão pelo avaliador designado e solicitou enviar a documentação ao GitHub.
+
+### Reabertura recebida pelo canal externo — sem registro prévio do pedido
+
+O autor definiu que não é necessária uma etapa de anotação do pedido antes de decidir a reabertura. O técnico autorizado avalia o pedido recebido pelo WhatsApp/Chatwoot e registra diretamente a decisão no sistema, sem criar uma pendência intermediária de recebimento. Não criar permissão específica para registrar esse pedido.
+
+Preservar a exigência de acesso vigente ao chamado e a permissão conjunta de cancelamento e decisão de reabertura, assim como o histórico da decisão e as condições de aceite ou recusa já aprovadas. Esta decisão elimina somente a etapa prévia proposta; não altera o prazo de sete dias nem resolve como verificar o recebimento dentro desse prazo quando a decisão ocorrer depois. Esse detalhe permanece pendente no plano técnico.
+
+### Prazo de reabertura — recebimento do pedido, sem prazo adicional para aceite
+
+O autor reafirmou que o solicitante tem sete dias corridos após o fechamento para solicitar a reabertura pelo canal externo. Se o pedido foi recebido dentro desse prazo, o técnico autorizado pode aceitá-lo depois dos sete dias. Não usar a data da decisão para tornar inelegível um pedido recebido a tempo nem estabelecer prazo adicional para o aceite.
+
+O autor esclareceu que não deve haver anotação prévia do pedido nem preenchimento de qualquer data adicional pelo técnico. Esta definição substitui a proposta anterior de informar a data de recebimento ao decidir. O técnico verifica no canal externo se o solicitante pediu a reabertura dentro dos sete dias e pode aceitar posteriormente. O sistema registra automaticamente a data e a hora do aceite e sua autoria; não bloqueia o aceite apenas porque já transcorreram sete dias desde o fechamento. Sem integração com o canal externo ou registro do recebimento, o sistema não verifica automaticamente quando o pedido foi feito. A elegibilidade pelo prazo depende da conferência do técnico, sem exigir campo de data ou comprovante adicional.
+
+### Dispensa dos avisos de divergência de localização — consolidação para revisão
+
+A regra funcional já aprovada permite a qualquer técnico com acesso ao chamado acionar “Já verificado”. Esta entrada explicita essa autorização na matriz, sem criar concessão por grupo.
+
+| Ação | Autorização verificada no servidor | Efeito e limite |
+| --- | --- | --- |
+| Acionar “Já verificado” | Conta técnica ativa, com sessão válida e acesso vigente ao chamado, mesmo sem participar do atendimento. | Ocultar conjuntamente os avisos de divergência de localização do chamado. Não comparar novamente, alterar localização ou situação do atendimento, nem comprovar inspeção física. |
+
+Critérios de aceite propostos para esta consolidação:
+
+1. Permitir a ação ao técnico com acesso vigente ao chamado, inclusive quando não for participante e não possuir permissão de registro técnico e fechamento. Não exigir concessão específica por grupo.
+2. Recusar a ação quando faltar sessão válida, conta ativa ou acesso vigente ao chamado, inclusive em acesso direto à API.
+3. Ocultar todos os avisos de divergência do chamado de uma vez, preservando os resultados originais e registrando autoria, data e hora da dispensa.
+4. Não executar nova comparação nem alterar o setor do chamado, a localização dos ativos ou a situação do atendimento. Não recriar os avisos por consultas posteriores.
+
+O autor aprovou esta consolidação e seus critérios de aceite. A matriz completa permanece em construção.
+
+### Consulta e leitura das próprias notificações — acesso para contas técnicas ativas
+
+O brief prevê notificações internas, indicador de não lidas e marcação como lida ao clicar, com abertura do chamado conforme as permissões vigentes. Falta explicitar se consultar e marcar as próprias notificações exige concessão por grupo.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Disponível a toda conta técnica ativa | Com sessão válida, o técnico consulta e marca como lidas somente as notificações destinadas à sua própria conta, sem concessão adicional. | Mantém o recebimento e a leitura disponíveis a toda a equipe. Não permite retirar esse recurso de um grupo específico. |
+| B — Permissão específica por grupo | A conta técnica ativa precisa de sessão válida e de uma concessão para consultar e marcar suas próprias notificações. | Permite restringir o recurso por grupo. Sem a concessão, o técnico não consulta os avisos, mesmo que sejam destinados a ele. |
+
+Em ambas as opções, validar o destinatário no servidor e não conceder acesso ao chamado pela notificação. Marcar como lida não resolve uma pendência nem comprova leitura ou aprovação de uma proposta. Esta escolha não define exclusão manual de notificações nem acesso às notificações de outras contas.
+
+O autor escolheu a opção A. Toda conta técnica ativa, com sessão válida, pode consultar e marcar como lidas as notificações destinadas à sua própria conta, sem concessão adicional por grupo.
+
+### Consulta e leitura das próprias notificações — critérios de aceite para revisão
+
+1. Permitir a consulta e a marcação de leitura das próprias notificações a toda conta técnica ativa e autenticada, independentemente das concessões de seus grupos.
+2. Verificar no servidor a sessão, a situação ativa da conta e o destinatário de cada notificação. Recusar consulta ou alteração de leitura de notificações de outra conta, inclusive em chamadas diretas à API.
+3. Ao clicar em uma notificação própria, marcá-la como lida e verificar separadamente as permissões vigentes antes de abrir o chamado. A notificação não contorna restrições de acesso ao chamado.
+4. A marcação de leitura não resolve pendências, não altera o atendimento e não registra leitura ou aprovação de proposta documental.
+5. Preservar a retenção de 30 dias desde a criação para notificações lidas e não lidas e a remoção dos avisos de ações que deixaram de ser aplicáveis, conforme as regras já aprovadas. Não acrescentar exclusão manual ou acesso administrativo a notificações de outras contas por esta concessão.
+
+O autor aprovou os critérios de consulta e leitura das próprias notificações. A matriz completa permanece em construção.
+
+### Retomada de operação após falhas de integração — permissão de estoque e reservas
+
+O plano já prevê suspender tentativas automáticas após dez falhas transitórias consecutivas e exigir revisão da equipe para autorizar nova tentativa. O brief também prevê solicitar nova sincronização após corrigir saldo no SupriTI. A matriz define a intervenção administrativa nas operações suspensas por suspeita de uso indevido, mas ainda não explicita a concessão para essas retomadas operacionais por falha de integração.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Usar a permissão de estoque e reservas | Com acesso vigente ao chamado, quem pode gerir reservas também pode solicitar a retomada operacional após falha e nova sincronização após correção de saldo. | Permite à equipe que trabalha com materiais recuperar suas operações. Amplia essa concessão para incluir retomadas que podem concluir movimentações pendentes. |
+| B — Usar a permissão de gestão de pendências | Com acesso vigente ao chamado, exigir a concessão já definida para gerir pendências de materiais. | Concentra a autorização de retomadas em quem revisa pendências. A equipe de materiais sem essa concessão precisa de apoio para recuperar operações suspensas por falha. |
+
+Em ambas as opções, validar a autorização no servidor, preservar o identificador da operação e apurar o desfecho anterior quando ele for desconhecido, sem duplicar movimentações. A escolha não autoriza contornar suspensão por suspeita de uso indevido, alterar saldo diretamente no SupriTI ou declarar sucesso sem confirmação externa.
+
+O autor escolheu a opção A. Com acesso vigente ao chamado, a permissão de estoque e reservas também autoriza solicitar a retomada operacional após falhas de integração e nova sincronização após correção de saldo no SupriTI. A intervenção em suspensão por suspeita de uso indevido continua exigindo a permissão de gestão de pendências, conforme o fluxo próprio já aprovado.
+
+### Retomadas operacionais de materiais — critérios de aceite para revisão
+
+1. Exigir conta técnica ativa, sessão válida, acesso vigente ao chamado e permissão de estoque e reservas para solicitar retomada após falhas de integração ou nova sincronização após correção de saldo. Validar essas condições no servidor, inclusive em chamadas diretas à API.
+2. Recusar a solicitação quando faltar qualquer uma dessas condições. A autorização para consultar o chamado ou registrar seu atendimento, isoladamente, não permite retomar a operação.
+3. Preservar o identificador da operação nas retomadas. Se o resultado anterior for desconhecido, consultar o desfecho antes de repetir uma movimentação. Solicitações repetidas ou concorrentes não podem duplicar seus efeitos.
+4. Registrar a autoria, a data e a hora da solicitação de retomada. Manter a pendência enquanto não houver resultado externo verificável; autorizar uma tentativa não significa confirmar sucesso.
+5. Não permitir que essa concessão libere uma suspensão administrativa por suspeita de uso indevido. Aplicar a permissão de gestão de pendências e as condições do fluxo administrativo para essa liberação.
+6. A concessão não altera permissões no SupriTI nem autoriza corrigir saldo por Chamados. A correção ocorre no SupriTI com as permissões próprias; a solicitação de nova sincronização preserva a integração como responsável pelo consumo.
+
+O autor aprovou os critérios de retomadas operacionais de materiais. A matriz completa permanece em construção.
+
+### Consulta das pendências de materiais — acesso vigente ao chamado
+
+A seção independente mantém pendências visíveis mesmo após o fechamento ou cancelamento do chamado. A matriz define as permissões para agir sobre operações, mas ainda precisa explicitar quem pode consultar suas pendências de materiais. Esta escolha trata somente da consulta, sem conceder autorização para retomar, suspender ou cancelar operações.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Acesso vigente ao chamado | Toda conta técnica ativa com sessão válida pode consultar as pendências de materiais dos chamados aos quais tem acesso. | Permite acompanhar o resultado do atendimento sem conceder gestão de estoque. Também expõe essas informações a quem possui apenas acesso de consulta ao chamado. |
+| B — Acesso ao chamado e permissão operacional | Além do acesso vigente ao chamado, exigir permissão de estoque e reservas ou de gestão de pendências. | Restringe as informações às pessoas autorizadas a atuar sobre materiais. Quem somente acompanha o atendimento não vê o detalhe dessas pendências na seção independente. |
+
+Em ambas as opções, filtrar os resultados no servidor antes de retornar dados ou contagens e aplicar a mesma autorização em consultas diretas. Não conceder acesso a outro chamado por existir uma pendência. Pendências de vínculo de equipamento continuam sujeitas a definição própria.
+
+O autor escolheu a opção A. Toda conta técnica ativa, com sessão válida e acesso vigente ao chamado, pode consultar suas pendências de materiais, sem exigir permissão de estoque e reservas ou de gestão de pendências. A consulta não concede autorização para executar ações sobre as operações.
+
+### Consulta das pendências de materiais — critérios de aceite para revisão
+
+1. Permitir a consulta das pendências de materiais dos chamados acessíveis à conta técnica ativa e autenticada, inclusive quando ela não participar do atendimento nem possuir concessões operacionais de materiais.
+2. Aplicar no servidor o acesso vigente ao chamado antes de retornar registros, detalhes ou contagens da seção independente. Recusar consultas diretas a pendências de chamados sem acesso.
+3. Manter as pendências elegíveis à consulta após fechamento ou cancelamento do chamado, enquanto não houver resultado que as resolva, respeitando o acesso vigente.
+4. Verificar separadamente a autorização de cada ação. Poder consultar uma pendência não autoriza retomar, suspender ou cancelar operações, gerir reservas ou confirmar consumo.
+5. Após perda de sessão ou de autorização de acesso ao chamado, recusar novas consultas aos seus dados. Não fornecer detalhes da pendência por identificador conhecido ou notificação anterior.
+
+O autor aprovou os critérios de consulta das pendências de materiais. A matriz completa permanece em construção.
+
+### Consulta das pendências de vínculo de equipamento — acesso vigente ao chamado
+
+A seção independente também apresenta “Vínculo de equipamento pendente”, inclusive para chamados fechados durante indisponibilidade de Inventário. Falta definir quem pode consultar essas pendências. Consultar não autoriza associar ou alterar equipamentos no chamado.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Acesso vigente ao chamado | Conta técnica ativa, com sessão válida e acesso ao chamado, pode consultar a pendência de vínculo. | Permite acompanhar a regularização sem acesso geral aos cadastros de ativos. O detalhe da pendência deve respeitar a autorização separada para consultar o ativo. |
+| B — Exigir também consulta aos cadastros e ativos | Além do acesso vigente ao chamado, exigir a permissão de consulta aos cadastros e ativos. | Restringe a consulta às contas que podem consultar o inventário. Técnicos sem essa concessão não acompanham essa pendência na seção independente. |
+
+Em ambas as opções, filtrar registros e contagens no servidor pelos chamados autorizados, manter a pendência consultável após fechamento ou cancelamento enquanto aplicável e verificar separadamente a autorização para regularizar o vínculo. Não expor dados internos do cadastro de um ativo apenas pelo acesso ao chamado.
+
+O autor escolheu a opção A. Toda conta técnica ativa, com sessão válida e acesso vigente ao chamado, pode consultar sua pendência de vínculo de equipamento, sem exigir permissão de consulta aos cadastros e ativos. A consulta da pendência não concede acesso adicional ao cadastro do ativo nem autorização para alterar o vínculo.
+
+### Consulta das pendências de vínculo de equipamento — critérios de aceite para revisão
+
+1. Permitir a consulta à conta técnica ativa e autenticada com acesso vigente ao chamado, mesmo sem participação no atendimento ou permissão de consulta aos cadastros e ativos.
+2. Filtrar no servidor registros, detalhes e contagens pelos chamados autorizados. Recusar consultas diretas a pendências de chamados sem acesso, inclusive quando o identificador da pendência for conhecido.
+3. Manter a pendência consultável após fechamento ou cancelamento enquanto aplicável. A recuperação de Inventário, isoladamente, não resolve a pendência nem comprova a associação do equipamento.
+4. Mostrar a situação de vínculo pendente sem fornecer informações internas do cadastro do ativo que dependam de autorização adicional. Verificar separadamente a permissão para consultar esse cadastro.
+5. Verificar separadamente a autorização para associar ou alterar equipamentos no chamado. A consulta da pendência não concede essas ações nem exige reabertura apenas para regularizar um vínculo após indisponibilidade, conforme o fluxo já aprovado.
+
+O autor aprovou os critérios de consulta das pendências de vínculo de equipamento. A matriz completa permanece em construção.
+
+### Identificação oficial de material provisório — permissão de estoque e reservas
+
+Durante indisponibilidade de Materiais, o chamado pode conter descrição, quantidade e condição de um material sem produto oficial associado. Após a recuperação, um técnico deve selecionar o produto correto no catálogo. Como essa associação pode liberar o processamento de uma baixa pendente, a matriz precisa explicitar sua autorização.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Permissão de estoque e reservas | Exigir conta técnica ativa, sessão válida, acesso vigente ao chamado e a concessão de estoque e reservas. | Mantém a identificação com quem pode operar materiais. Quem apenas registra o atendimento precisa de apoio para regularizar o produto. |
+| B — Permissão de registro técnico e fechamento | Exigir conta técnica ativa, sessão válida, acesso vigente ao chamado e a concessão de registro técnico e fechamento. | Permite à equipe que documentou o uso completar a identificação. Essa associação pode liberar processamento de uma intenção de consumo já válida, mesmo sem concessão de estoque e reservas do editor. |
+
+Em ambas as opções, preservar os dados provisórios e registrar autoria e data da associação; não criar produto nem escolher por correspondência automática de nomes. A associação não confirma baixa e só permite preparar processamento compatível com a intenção vigente e as autorizações exigidas para o consumo. Não contornar suspensão administrativa nem duplicar movimentações. Esta escolha não define a permissão para o registro provisório inicial.
+
+O autor escolheu a opção A. Identificar o produto oficial de um material provisório exige conta técnica ativa, sessão válida, acesso vigente ao chamado e permissão de estoque e reservas. A permissão de registro técnico e fechamento, isoladamente, não autoriza essa associação.
+
+### Identificação oficial de material provisório — critérios de aceite para revisão
+
+1. Validar no servidor conta técnica ativa, sessão válida, acesso vigente ao chamado e permissão de estoque e reservas antes de associar o registro provisório a um produto oficial. Recusar a ação quando faltar qualquer condição, inclusive em chamadas diretas à API.
+2. Exigir seleção explícita do produto no catálogo e aplicar as validações vigentes de disponibilidade do produto, quantidade, condição e saldo pertinentes ao processamento. Não adivinhar o produto pelo nome nem criar um produto oficial a partir da descrição provisória.
+3. Preservar a descrição, a quantidade e a condição originalmente informadas, registrando o produto associado, a autoria, a data e a hora da associação no histórico.
+4. Remover a pendência de identificação somente após a associação válida. Manter separadamente as pendências de reserva ou baixa; identificar o produto não comprova movimentação no SupriTI.
+5. Preparar o processamento somente quando compatível com a intenção vigente do chamado e as autorizações exigidas para o consumo. Preservar os controles contra duplicidade e resultado anterior desconhecido, sem liberar suspensão administrativa por essa associação.
+6. Permitir regularizar a identificação após o fechamento técnico, conforme o fluxo de contingência já aprovado, sem tratar o fechamento como confirmação de baixa.
+
+O autor aprovou os critérios de identificação oficial de material provisório. A matriz completa permanece em construção.
+
+### Registro inicial de material provisório — permissão de registro técnico e fechamento
+
+O fluxo de contingência permite registrar descrição do material usado, quantidade e condição quando Materiais estiver indisponível e o catálogo não puder ser consultado. A identificação oficial posterior já exige estoque e reservas; falta definir a concessão para o registro provisório inicial.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Permissão de registro técnico e fechamento | Com acesso vigente ao chamado, permitir o registro provisório a quem pode documentar o atendimento. | Permite documentar o uso durante a falha sem conceder operação de estoque. A identificação oficial posterior pode exigir outro técnico com estoque e reservas. |
+| B — Permissão de estoque e reservas | Com acesso vigente ao chamado, exigir essa concessão também para registrar o material provisório. | Mantém os registros de materiais nas mãos de quem opera estoque. Um técnico que pode documentar e fechar, mas não possui essa concessão, precisa de apoio para registrar os materiais usados durante a falha. |
+
+Em ambas as opções, validar conta ativa, sessão e autorização no servidor, preservar descrição, quantidade e condição, e manter a pendência de identificação. O registro inicial não cria produto oficial, não confirma reserva ou consumo nem substitui a autorização necessária à baixa.
+
+O autor escolheu a opção A. Com acesso vigente ao chamado, a permissão de registro técnico e fechamento autoriza o registro inicial do material provisório durante a indisponibilidade prevista no fluxo de contingência. Não exigir estoque e reservas para essa anotação; a identificação oficial posterior continua exigindo essa concessão.
+
+### Registro inicial de material provisório — critérios de aceite para revisão
+
+1. Durante a indisponibilidade de Materiais que impeça consultar o catálogo, permitir o registro provisório à conta técnica ativa, com sessão válida, acesso vigente ao chamado e permissão de registro técnico e fechamento. Validar essas condições no servidor, inclusive em chamadas diretas à API.
+2. Não exigir permissão de estoque e reservas para esse registro inicial. Recusar o registro quando faltar a concessão de registro técnico e fechamento, mesmo que a conta possa consultar o chamado.
+3. Registrar nome ou descrição do material, quantidade e condição, novo ou recondicionado, preservando a autoria, a data e a hora do registro. Não criar produto oficial nem associar automaticamente um produto pelo nome.
+4. Manter a identificação pendente, visível na seção independente conforme as permissões de consulta, inclusive se o chamado for fechado. Não apresentar o registro provisório como reserva ou consumo confirmado.
+5. Não iniciar consumo enquanto faltar a identificação oficial. A recuperação do serviço não elimina essa exigência; selecionar o produto posteriormente continua exigindo acesso vigente ao chamado e permissão de estoque e reservas.
+6. A indisponibilidade não impede o fechamento técnico previsto no fluxo de contingência, mas o registro provisório não substitui a autorização e as demais condições necessárias ao consumo.
+
+O autor aprovou os critérios de registro inicial de material provisório. A matriz completa permanece em construção.
+
+### Reabertura técnica direta por resolução — permissão de cancelamento e decisão de reabertura
+
+O brief prevê reabertura direta por iniciativa técnica dentro de sete dias corridos do fechamento mais recente, com motivo e preservação do histórico. A matriz já concede aceitar ou recusar pedidos do solicitante pela permissão conjunta de cancelamento e decisão de reabertura, mas falta explicitar a autorização para a iniciativa técnica sem pedido do solicitante.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Usar cancelamento e decisão de reabertura | Exigir acesso vigente ao chamado e a concessão conjunta já definida. | Reúne as decisões de reabertura na mesma concessão. Quem pode decidir pedidos também pode reabrir por iniciativa própria dentro da janela técnica. |
+| B — Criar permissão própria de reabertura técnica direta | Exigir acesso vigente ao chamado e uma concessão específica para essa iniciativa. | Permite delegar a iniciativa técnica separadamente da decisão sobre pedidos. Acrescenta uma concessão que precisa ser configurada nos grupos. |
+
+Em ambas as opções, exigir conta técnica ativa, sessão válida, motivo e validação no servidor. Esta escolha não altera a regra recém-confirmada para pedidos recebidos pelo canal externo: o solicitante pode pedir em sete dias e o técnico pode aceitar depois, sem informar data adicional. Também não altera a reabertura documental de transferência, que tem finalidade e autorização próprias e não possui limite de prazo.
+
+O autor escolheu a opção A. A concessão conjunta de cancelamento e decisão de reabertura também autoriza a reabertura direta por iniciativa técnica de chamado fechado por resolução, com acesso vigente ao chamado e dentro da janela técnica de sete dias corridos do fechamento mais recente. Não criar concessão separada para essa iniciativa.
+
+### Reabertura técnica direta por resolução — critérios de aceite para revisão
+
+1. Exigir conta técnica ativa, sessão válida, acesso vigente ao chamado e permissão de cancelamento e decisão de reabertura. Validar no servidor, inclusive em chamadas diretas à API; a permissão de registro técnico e fechamento, isoladamente, não autoriza reabrir.
+2. Para iniciativa técnica sem pedido do solicitante, exigir motivo e respeitar a janela de sete dias corridos do fechamento por resolução mais recente. Não aplicar esse limite à data do aceite de pedido recebido no canal externo dentro do prazo, conforme a regra já confirmada.
+3. Registrar automaticamente autoria, data e hora da reabertura, preservar o histórico e retornar o chamado a Em atendimento. Incluir o técnico que reabriu entre os participantes, mantendo os anteriores.
+4. Preservar eventuais recusas anteriores no histórico. A reabertura por iniciativa técnica é uma nova ação e não converte retroativamente um pedido recusado em aceito nem reinicia a janela por causa da recusa.
+5. Validar o estado atual do chamado antes da transição. Tentativas concorrentes ou repetidas não podem duplicar a reabertura ou seus efeitos. Preservar materiais e consumos anteriores, sem repetir movimentações pelo ato de reabrir.
+6. Não estender essa regra à reabertura documental de transferência, que mantém sua autorização própria e ausência de limite de prazo, nem decidir por esta consolidação as regras ainda abertas de reabertura de chamados cancelados.
+
+O autor aprovou os critérios de reabertura técnica direta por resolução. A matriz completa permanece em construção.
+
+### Pedido de reabertura após cancelamento técnico — mesma avaliação dos chamados resolvidos
+
+O brief prevê solicitação de reabertura dentro de sete dias do cancelamento técnico, mas deixa explicitamente em aberto se o pedido depende da avaliação técnica adotada para chamados resolvidos. O fluxo atual recebe solicitações pelo canal externo, sem portal do solicitante ou anotação prévia do pedido no sistema.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Aplicar a mesma avaliação dos chamados resolvidos | O solicitante pede pelo canal externo em até sete dias corridos do cancelamento. O técnico autorizado confere o prazo e aceita ou recusa; pode aceitar depois da janela, sem informar data adicional. | Mantém um único procedimento de avaliação. Quem avalia precisa conferir o recebimento no canal externo; o sistema registra automaticamente a decisão, sem comprovar quando o pedido chegou. |
+| B — Reabrir ao receber um pedido elegível, sem avaliação de mérito | O técnico com a concessão de cancelamento e decisão de reabertura e acesso ao chamado verifica que o pedido chegou dentro dos sete dias e registra a reabertura, inclusive posteriormente. Não há recusa por avaliação de mérito nesse fluxo. | Torna o pedido elegível suficiente para reabrir um chamado cancelado. Exige procedimento distinto do chamado resolvido e impede manter o cancelamento por discordância técnica quando as condições forem atendidas. |
+
+Ambas as opções preservam o cancelamento e seu motivo no histórico, exigem conta técnica ativa e sessão válida e não criam integração automática com o canal externo. A escolha trata de pedidos do solicitante após cancelamento técnico; não altera a autorização própria de correção documental de transferência nem define iniciativa técnica sem pedido nesse caso.
+
+O autor escolheu a opção A. Aplicar aos pedidos após cancelamento técnico a mesma avaliação dos pedidos após resolução: solicitação pelo canal externo em até sete dias corridos do cancelamento, conferência do prazo pelo técnico e decisão de aceite ou recusa por pessoa autorizada. O aceite pode ocorrer depois da janela, sem registro prévio do pedido ou preenchimento de data adicional.
+
+### Pedido de reabertura após cancelamento técnico — critérios de aceite para revisão
+
+1. O solicitante pode pedir reabertura pelo canal externo em até sete dias corridos do cancelamento técnico. O técnico confere no canal externo se o pedido ocorreu no prazo; o sistema não exige anotação prévia, comprovante adicional ou preenchimento de data de recebimento.
+2. Exigir conta técnica ativa, sessão válida, acesso vigente ao chamado e permissão conjunta de cancelamento e decisão de reabertura para aceitar ou recusar. Validar essas condições no servidor, inclusive em chamadas diretas à API.
+3. Permitir o aceite posterior aos sete dias quando o pedido tiver ocorrido dentro do prazo. Não bloquear a decisão apenas pelo tempo transcorrido desde o cancelamento. Registrar automaticamente a autoria, a data e a hora da decisão.
+4. O aceite retorna o chamado a Em atendimento e inclui o técnico que aceitou entre os participantes, preservando os anteriores. Preservar o cancelamento, seu motivo e sua autoria no histórico.
+5. A recusa exige motivo e mantém o chamado cancelado, preservando o histórico da decisão. Não criar no sistema uma pendência prévia de solicitação para executar essa avaliação.
+6. Validar o estado atual antes da transição e impedir efeitos duplicados em solicitações concorrentes ou repetidas. A reabertura não repete nem desfaz automaticamente reservas, consumos ou outros efeitos anteriores de materiais.
+
+O autor aprovou os critérios de pedido de reabertura após cancelamento técnico. A matriz completa permanece em construção.
+
+### Reabertura por iniciativa técnica após cancelamento — mesma concessão dos resolvidos
+
+O brief já prevê iniciativa técnica de reabertura em até sete dias corridos do cancelamento, com motivo, retorno a Em atendimento e preservação dos participantes. Falta explicitar a concessão dessa iniciativa na matriz; o fluxo de pedidos do solicitante após cancelamento já foi aprovado separadamente.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Mesma concessão dos chamados resolvidos | Exigir conta técnica ativa, sessão válida, acesso vigente ao chamado e permissão de cancelamento e decisão de reabertura. | Mantém uma concessão comum para essas decisões em resolvidos e cancelados. Não permite delegar a iniciativa técnica apenas para um desses estados. |
+| B — Concessão específica para iniciativa após cancelamento | Exigir as mesmas condições de conta e acesso e uma permissão própria para reabrir cancelados por iniciativa técnica. | Permite delegação distinta, mas acrescenta configuração nos grupos e pode exigir apoio de outra pessoa mesmo quando o técnico puder decidir pedidos do solicitante. |
+
+Em ambas as opções, exigir motivo, validar no servidor a janela de sete dias do cancelamento mais recente e o estado atual, registrar automaticamente autoria, data e hora, preservar histórico e participantes e incluir o técnico que reabre. Não repetir nem desfazer automaticamente movimentações de materiais. Pedidos do solicitante feitos a tempo continuam podendo ser aceitos depois da janela; a correção documental de transferências mantém seu fluxo próprio. A escolha da concessão não aprova a matriz completa.
+
+O autor escolheu a opção A, com as condições acima: aplicar a permissão conjunta de cancelamento e decisão de reabertura, sem criar concessão específica para a iniciativa técnica após cancelamento.
+
+### Configuração inicial e consolidação da matriz — revisão de seção
+
+O autor escolheu criar os grupos de atendimento pelo painel. A instalação cria somente a conta inicial e o grupo administrativo restrito já aprovados, com administração de grupos e criação de usuários. Não criar grupos de atendimento adicionais automaticamente. O administrador define os demais grupos, suas concessões e os vínculos de contas; nomes como N1, N2 e N3 não concedem privilégios.
+
+A [matriz consolidada](./matriz_permissoes.md) reúne as concessões por grupo e as ações cuja autorização deriva de acesso vigente, designação ou destinatário, preservando as condições específicas aprovadas. O autor aprovou a matriz completa em 2026-12-01 e autorizou avançar aos contratos e fluxos técnicos. Essa aprovação não encerra os demais blocos do plano técnico nem autoriza implementação.
+
+### Credencial da aplicação Chamados no SupriTI — token secreto
+
+A identidade própria da aplicação e a separação dos logins humanos já estão previstas. Materiais deve autenticar-se no backend do SupriTI, preservando a autoria humana externa sem traduzir os grupos de Chamados em perfis locais. Falta escolher como comprovar a identidade da aplicação.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Token secreto de integração | Materiais envia uma credencial de integração em cabeçalho de cada chamada; SupriTI valida a credencial e as operações permitidas. | Exige menos mecanismos de protocolo. Quem obtiver o token pode utilizá-lo até revogação; o transporte precisa impedir sua leitura por terceiros. Detalhar armazenamento, rotação e revogação. |
+| B — Assinatura por requisição | Materiais assina método, caminho, conteúdo, instante e identificador único com segredo compartilhado; SupriTI valida a assinatura e recusa repetições fora das regras do protocolo. | Vincula a autenticação à mensagem e permite controle de repetição, mas exige protocolo de assinatura, controle de tempo, identificadores e armazenamento para detectar repetição. Não cifra o conteúdo nem substitui proteção do transporte. |
+
+Em ambas as opções, manter segredos somente nos backends, permitir revogação, restringir operações e preservar identificadores estáveis da aplicação, técnico, chamado e operação. Autenticação não substitui idempotência de estoque. A proteção do caminho até o SupriTI deve ser explicitada no contrato, sem presumir que a VLAN ou o HTTP interno já escolhido protejam segredos. Esta escolha não altera a autenticação entre os três serviços internos nem decide o modelo de persistência da identidade no SupriTI.
+
+O autor escolheu a opção A. Materiais autentica a aplicação Chamados no SupriTI por token secreto de integração enviado em cabeçalho, validado pelo backend do SupriTI e restrito às operações acordadas. O token não fica no navegador e não substitui a autoria humana nem a autorização local de cada ação. Armazenamento, rotação e revogação ainda serão detalhados.
+
+### Transporte de Materiais até SupriTI — entrada HTTPS exclusiva
+
+A escolha anterior de HTTP interno trata da comunicação entre os componentes do projeto e não define o caminho externo de integração até o SupriTI. Definir a terminação HTTPS para transportar a credencial da aplicação.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — HTTPS pelo proxy existente do SupriTI | Materiais chama o endereço HTTPS do SupriTI; o proxy termina TLS e encaminha à API conforme a infraestrutura existente. | Reaproveita o ponto de entrada e o certificado. A integração depende desse proxy; o trecho entre proxy e API permanece sujeito às proteções da infraestrutura. Confirmar endereço e configuração reais. |
+| B — HTTPS em entrada exclusiva da integração | Disponibilizar uma entrada HTTPS própria, acessível a Materiais, encaminhada à API do SupriTI. | Permite regras de acesso e ciclo de configuração próprios. Exige configurar e manter entrada, certificado e encaminhamento adicionais. |
+
+Em ambas as opções, validar o certificado e o nome do servidor, sem desabilitar a verificação TLS, e não registrar o token em logs. A escolha não autoriza alterar infraestrutura agora nem presume que a configuração necessária já exista.
+
+O autor escolheu a opção B. Disponibilizar uma entrada HTTPS exclusiva para a integração de Materiais com o SupriTI, com encaminhamento à API e configuração própria de certificado e acesso. Endereço, terminação TLS e regras concretas serão definidos no detalhamento de implantação; não criar uma nova interface de usuário ou duplicar as regras de estoque por causa dessa entrada.
+
+### Gestão do token de integração — administração pela implantação
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Segredo administrado na implantação | O operador gera e fornece o token por configuração protegida dos backends; a troca ou revogação ocorre no ambiente de implantação, fora do painel. | Dispensa tela e permissões novas para credenciais. Trocar ou revogar depende de acesso operacional e pode exigir recarga ou reinício dos componentes envolvidos. |
+| B — Credencial administrada pelo SupriTI | Um administrador autorizado gera, revoga e substitui credenciais em função própria do SupriTI; o segredo exibido na criação é configurado em Materiais pelo operador. | Permite revogação pelo sistema, mas exige desenvolver administração de credenciais, suas permissões e auditoria no SupriTI. A configuração de Materiais continua sendo operacional. |
+
+Em ambas as opções, não incluir o segredo no repositório, navegador ou logs; prever substituição e falha de autenticação sem perder operações pendentes. A escolha define o responsável e a superfície de gestão, não o armazenamento concreto nem o procedimento de rotação.
+
+O autor escolheu a opção A. O operador administra o token pela implantação, fornecendo-o por configuração protegida a Materiais e ao backend do SupriTI. Não criar tela de geração ou revogação de credenciais nesta etapa. A troca e a revogação ocorrem no ambiente operacional; o procedimento de recarga e a preservação das operações pendentes serão detalhados.
+
+### Representação da aplicação na auditoria do SupriTI — conta técnica restrita
+
+A autenticação por token não define como representar o executor nos registros do SupriTI. A análise existente identifica duas alternativas; ambas mantêm o técnico humano como referência externa atestada pela aplicação, sem exigir uma conta SupriTI por técnico.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Conta técnica local restrita | Representar Chamados por uma conta técnica no modelo local, vinculada ao token e limitada às operações de integração. Manter separadamente a autoria humana externa. | Reaproveita referências locais de executor na auditoria. Exige distinguir essa conta das humanas, impedir login interativo e evitar que receba permissões amplas dos perfis comuns. |
+| B — Identidade própria de aplicação | Criar representação específica da aplicação e adaptar os registros de operação e auditoria para distinguir aplicação executora de pessoa humana. | Evita representar a aplicação como usuário humano. Exige mudanças no modelo e nos pontos que hoje pressupõem executor com conta local. |
+
+Em ambas as opções, impedir correção de saldo, administração de usuários e demais ações fora do contrato da integração. Preservar aplicação, técnico externo, chamado e operação; não interpretar a autoria externa como login humano no SupriTI.
+
+O autor escolheu a opção A após esclarecer que a autenticação continua sendo por token secreto. Representar a aplicação Chamados por conta técnica local restrita no SupriTI, sem login interativo, vinculada à credencial de integração. Não reutilizar uma conta pessoal nem exigir conta local para cada técnico. Registrar separadamente a aplicação executora e o técnico humano externo responsável. A conta técnica não recebe por consequência permissões gerais de TECHNICIAN ou ADMIN; as rotas de integração aplicam somente as operações autorizadas para a aplicação. A criação e a configuração dessa conta serão detalhadas junto da implantação.
+
+### Autenticação e identidade da integração SupriTI — consolidação para aprovação
+
+1. Materiais acessa o SupriTI por entrada HTTPS exclusiva da integração, com validação do certificado e do nome do servidor. A configuração concreta do endereço, certificado, encaminhamento e acesso será enumerada no plano de implantação.
+2. SupriTI valida em cada requisição o token secreto enviado em cabeçalho. Ausência, invalidade ou revogação da credencial impedem operações protegidas; conhecer o endereço da integração não concede acesso.
+3. O operador fornece, substitui e revoga o token pela implantação, fora do painel. Não expor o segredo em navegador, repositório ou logs. Detalhar o armazenamento e a recarga na implementação planejada.
+4. Vincular a credencial a uma conta técnica local restrita que representa Chamados, sem login interativo ou permissões gerais herdadas de perfis humanos. Limitar a integração às operações acordadas; impedir correção de saldo e administração de usuários por essa identidade.
+5. Preservar aplicação executora e autoria humana externa separadamente, incluindo os identificadores de técnico, chamado e operação. O SupriTI recebe a autoria humana atestada pela aplicação autenticada, sem exigir conta local por técnico.
+6. Falha de autenticação não apaga intenções ou pendências, não confirma movimentação e não provoca troca do identificador da operação. A recuperação após corrigir a credencial continua sujeita ao controle de tentativas, consulta de resultados desconhecidos e idempotência já aprovados.
+
+O autor aprovou esta consolidação como bloco. Não encerra os contratos de reserva, consumo, liberação e consulta, nem a autenticação entre os serviços internos.
+
+### Execução das operações recebidas pelo SupriTI — na própria requisição
+
+Materiais já possui processamento posterior com fila persistente. Falta definir se o SupriTI executa a movimentação durante a requisição recebida ou se mantém também uma fila própria para essa integração. A escolha não muda o fechamento técnico independente do estoque nem a fila de Materiais.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Executar na requisição, com transação curta | SupriTI valida e executa cada operação de estoque na chamada recebida, gravando o resultado e sua chave de operação na mesma transação. Materiais aguarda a resposta e consulta o resultado pela chave quando houver incerteza. | Evita uma segunda fila de execução no SupriTI. A duração da requisição depende da transação; perda de resposta continua exigindo consulta e recuperação pelo identificador estável. |
+| B — Receber e executar por fila própria no SupriTI | SupriTI persiste o recebimento, responde que aceitou a tarefa e executa depois. Materiais consulta o resultado até conclusão. | Separa recebimento de execução também no SupriTI. Exige fila, executor, recuperação, monitoramento e estados adicionais nesse sistema, além dos já previstos em Materiais. |
+
+Ambas as opções exigem transações atômicas de estoque, resultado consultável por identificador e proteção contra efeitos duplicados. Uma resposta de recebimento não pode ser apresentada como reserva, baixa ou liberação concluída. Não executar chamada externa dentro de transação aberta de Atendimento ou Materiais.
+
+O autor escolheu a opção A. SupriTI valida e executa cada operação recebida na própria requisição, em transação curta que inclui o efeito de estoque e o resultado identificado da operação. Não acrescentar uma fila de execução no SupriTI para esse fluxo. Materiais mantém sua fila e consulta o resultado pelo identificador estável quando houver perda de resposta.
+
+### Repetição após resultado desconhecido — reenvio protegido pela mesma chave
+
+Uma consulta sem resultado registrado pode ocorrer enquanto a primeira chamada ainda está em andamento; ausência no momento da consulta não comprova que a operação nunca chegará. O contrato precisa permitir recuperação sem duplicar efeitos.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Permitir reenvio protegido pela mesma chave | Após consultar e não obter resultado conclusivo, Materiais pode reenviar a mesma operação e conteúdo, respeitando os intervalos e limites de tentativas. SupriTI serializa chamadas da mesma chave e executa no máximo um efeito; repetição com conteúdo diferente é conflito. | Permite recuperar sem ação humana quando a primeira chamada não chegou. Exige proteção atômica da chave e do conteúdo no SupriTI; não basta consultar a existência antes de movimentar. |
+| B — Exigir reconciliação humana quando não houver conclusão | Materiais consulta o resultado, mas não reenvia a movimentação enquanto o desfecho continuar incerto; a equipe intervém para autorizar a recuperação. | Evita reenvio automático durante a incerteza. Pode manter a pendência bloqueada mesmo quando nenhuma chamada chegou ao SupriTI e depende de procedimento operacional de reconciliação. |
+
+Em ambas as opções, preservar a chave, não executar operação posterior do item com premissa de reserva desconhecida e não tratar ausência de resultado como confirmação de inexistência de efeito.
+
+O autor escolheu a opção A. Após consulta inconclusiva, Materiais pode reenviar a mesma operação com a mesma chave e conteúdo, respeitando os limites de recuperação já aprovados. SupriTI garante atomicamente um único efeito para a chave, inclusive sob concorrência e perda de resposta. Conteúdo diferente com a mesma chave gera conflito e não altera o resultado anterior.
+
+### Contrato de execução e recuperação de estoque — consolidação para aprovação
+
+Este bloco define as garantias comuns; nomes de rotas, campos e códigos serão enumerados no contrato de API e no plano detalhado, sem mudar as decisões abaixo.
+
+| Operação | Efeito e validação |
+| --- | --- |
+| Reservar | Identificar chamado, intervenção e item; validar produto, condição, quantidade e disponibilidade na transação; aumentar reservado sem reduzir físico. Reserva própria de Chamados não expira por tempo. |
+| Ajustar reserva | Validar estado e quantidade vigente; aumento disputa disponibilidade; redução libera somente a diferença. Preservar histórico e impedir alteração de reserva já consumida como se estivesse ativa. |
+| Liberar reserva | Liberar somente saldo reservado ainda ativo, sem aumentar estoque físico. Não tratar consumo confirmado como reserva liberável. |
+| Consumir | Com reserva confirmada, reduzir físico e reservado atomicamente. Sem reserva comprovadamente existente, validar disponibilidade e consumir sem criar reserva fictícia; resultado desconhecido da reserva exige recuperação antes de escolher o caminho. |
+| Consultar resultado | Consulta autenticada pela chave estável da operação, vinculada à aplicação. Retornar resultado registrado ou ausência de resultado disponível, sem apresentar ausência como comprovação de que não houve ou não haverá efeito. |
+
+Garantias comuns:
+
+1. Executar no SupriTI durante a requisição, em transação curta, incluindo o efeito de estoque e o resultado da operação. Manter a fila de execução em Materiais; não criar uma segunda fila no SupriTI.
+2. Cada operação possui chave estável própria, preservada nas tentativas. A mesma chave com conteúdo equivalente retorna o resultado já registrado e não repete efeitos. Conteúdo diferente gera conflito. Comparar todos os dados relevantes, incluindo tipo de operação, produto, condição, quantidade, referências de chamado, intervenção e item e autoria ou justificativa que façam parte da intenção original; não usar campos voláteis de transporte como conteúdo da operação.
+3. Serializar no banco requisições concorrentes da mesma chave; proteger a unicidade, a comparação de conteúdo, o efeito e o resultado na mesma transação. Se a concorrência não puder ser resolvida dentro do limite da requisição, devolver condição recuperável, sem declarar sucesso ou ausência definitiva.
+4. Após falha ou perda de resposta, Materiais consulta o resultado e pode reenviar a mesma operação e conteúdo quando a consulta for inconclusiva, respeitando os limites de tentativas. O SupriTI impede duplicidade mesmo se a chamada original chegar depois.
+5. Preservar a ordem por item e bloquear operações posteriores dependentes de um resultado desconhecido. O fechamento ou cancelamento técnico continua registrado enquanto o estoque estiver pendente.
+6. Distinguir sucesso, repetição reconhecida, recusa de negócio, conflito de conteúdo, falha de autenticação e indisponibilidade. Não tratar uma recusa como indisponibilidade transitória nem ocultar uma pendência por simples recebimento de requisição.
+7. Registrar aplicação executora, técnico externo responsável, chamado, intervenção, item, chave, resultado e histórico. Não aceitar reserva de outro chamado ou intervenção nem ampliar as permissões da conta técnica.
+
+O autor aprovou esta consolidação. O contrato específico de devolução física após consumo, os formatos de API, a retenção das chaves e os prazos de consulta ainda precisam ser detalhados.
+
+### Devolução física após consumo confirmado — permissão de estoque e reservas
+
+O fluxo de cancelamento já distingue liberação de reserva de devolução de peça com saída confirmada. A devolução aumenta estoque físico e deve referenciar o consumo original; não é correção livre de saldo nem estorno genérico. Falta definir quem confirma a devolução e autoriza sua intenção de entrada pelo sistema de Chamados.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Permissão de estoque e reservas | Com acesso vigente ao chamado, o técnico com essa concessão confirma a devolução física e autoriza a intenção vinculada ao consumo original. Se quem cancela não tiver essa concessão, o cancelamento técnico pode concluir e a devolução aguarda confirmação autorizada. | Reaproveita a autorização operacional de materiais. Amplia seu alcance para entradas estritamente vinculadas a devoluções, sem permitir ajustar saldo livremente. |
+| B — Permissão própria para confirmar devoluções | Com acesso vigente ao chamado, exigir concessão adicional específica para confirmar a devolução física e autorizar a entrada vinculada. Sem confirmação autorizada, manter a devolução pendente mesmo após o cancelamento técnico. | Permite delegar entradas separadamente das reservas e consumos, mas acrescenta uma concessão à matriz aprovada e pode exigir outra pessoa para concluir a pendência. |
+
+Em ambas as opções, exigir conta ativa e sessão válida, registrar a confirmação física, limitar a devolução ao saldo efetivamente consumido e ainda não devolvido e preservar a condição real aprovada para a peça. A integração só executa a entrada após essa autorização. Se houver somente reserva, liberar reserva sem entrada física; se a saída estiver desconhecida, reconciliar antes. Não criar entrada fictícia para compensar uma baixa que nunca ocorreu.
+
+O autor escolheu a opção A com essas condições. Com acesso vigente ao chamado, a permissão de estoque e reservas autoriza confirmar a devolução física e sua intenção de entrada, estritamente vinculada ao consumo original. Se quem cancela não tiver a concessão, concluir o cancelamento técnico conforme o fluxo e manter a devolução aguardando confirmação autorizada. Essa extensão complementa a matriz aprovada sem criar nova concessão.
+
+Aplicar à devolução as garantias comuns de execução na requisição, chave estável, transação atômica, consulta de resultado e reenvio sem duplicidade. No SupriTI, validar a referência ao consumo original, o produto, a condição e a quantidade ainda devolvível na mesma transação da entrada e do resultado; devoluções concorrentes não podem exceder o consumo confirmado. Registrar autoria e confirmação da devolução, preservando consumo e devoluções anteriores no histórico. A conta técnica pode executar somente essa entrada vinculada autorizada, sem acesso a correção livre de saldo ou estorno genérico.
+
+### Retenção dos identificadores de operação — janela limitada escolhida
+
+As garantias contra duplicidade precisam continuar válidas para requisições antigas ou atrasadas. Apagar a chave de uma movimentação pode fazer o SupriTI interpretar uma repetição como operação nova.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Preservar identificação sem expiração automática | Manter chave, conteúdo necessário à comparação e resultado enquanto o histórico da integração existir, sem limpeza automática por idade nesta etapa. | Mantém a proteção para repetições antigas sem uma janela adicional. O armazenamento desses registros cresce e precisa ser considerado em capacidade e backups. |
+| B — Janela de aceitação e retenção limitada | Definir uma janela para aceitar operações; após seu limite, recusar chaves antigas mesmo se o detalhe já tiver sido removido, usando informação verificável de validade. | Permite limitar armazenamento, mas exige protocolo adicional de validade e impede executar automaticamente operações antigas além da janela. Sua duração e tratamento das pendências precisam ser escolhidos. |
+
+Nenhuma opção autoriza apagar uma chave e aceitar indiscriminadamente sua repetição como operação nova. A escolha não define descarte de movimentações oficiais de estoque nem altera a retenção de anexos ou notificações.
+
+O autor escolheu a opção B. Definir janela finita de aceitação e retenção do detalhe de idempotência, com protocolo que recuse operações vencidas mesmo depois de removido esse detalhe. Uma operação vencida não recebe outra chave automaticamente para contornar a expiração. A duração, o marco inicial, o mecanismo verificável de validade e o encaminhamento das pendências vencidas ainda precisam ser definidos antes de concluir o contrato.
+
+### Duração da janela de operação — 90 dias
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — 30 dias | Limitar a aceitação da mesma operação a uma janela de 30 dias; o marco inicial e a comprovação de validade serão definidos no protocolo. | Menor período de armazenamento detalhado. Interrupções ou regularizações superiores à janela exigem tratamento humano da operação vencida. |
+| B — 90 dias | Aplicar a mesma regra com janela de 90 dias. | Oferece mais tempo para recuperação e regularização, mantendo registros por mais tempo que a janela de 30 dias. Pendências além desse período ainda exigem tratamento humano. |
+| C — 365 dias | Aplicar a mesma regra com janela de 365 dias. | Permite recuperação durante um período maior, ao custo de conservar mais registros detalhados. A expiração continua exigindo tratamento explícito de pendências antigas. |
+
+Esses prazos são alternativas de decisão, não estimativas de capacidade medidas. A janela da operação não é prazo de validade da reserva de Chamados, que continua sem expiração automática. A limpeza deve respeitar a validade e as condições de segurança do protocolo ainda a definir; não apagar registros apenas por idade antes de especificá-lo.
+
+O autor escolheu a opção B: janela de 90 dias para aceitação e recuperação da operação. O vencimento não libera reservas, não desfaz consumos e não apaga o histórico oficial de estoque. Manter pendências vencidas para tratamento humano, sem gerar outra chave automaticamente.
+
+### Início verificável da janela de operação — criação em Chamados
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Criação da operação em Chamados | Usar identificador cujo formato inclua o instante imutável de criação, validado pelo SupriTI; os 90 dias começam nesse instante. Reenvios preservam identificador e instante. | Evita chamada prévia para emitir a chave, mas exige especificar formato, validação de tempo e relógios. O período em fila antes do primeiro contato com SupriTI já consome a janela. |
+| B — Emissão de autorização pelo SupriTI | Antes da movimentação, Materiais obtém do SupriTI uma autorização de operação com identificador e validade verificáveis; os 90 dias começam na emissão. A movimentação e seus reenvios usam a mesma autorização. | Usa a referência de tempo do SupriTI e inicia a janela quando ele está acessível. Acrescenta chamada, protocolo de emissão e recuperação de resposta perdida; não pode emitir nova autorização para contornar resultado desconhecido de movimentação anterior. |
+
+Em ambas as opções, o vencimento deve ser verificável sem depender do detalhe de idempotência já removido. A implementação deve impedir que um reenvio renove a validade da mesma operação.
+
+O autor escolheu a opção A. A janela começa na criação da operação em Chamados, com instante imutável incorporado ao formato de seu identificador e validado pelo SupriTI. O período em fila conta nos 90 dias. Não exigir emissão prévia de autorização pelo SupriTI. Formato concreto do identificador e tolerância de relógio continuam sujeitos ao detalhamento do protocolo antes da implementação.
+
+### Validade e retenção de operações — consolidação para aprovação
+
+1. Uma operação tem validade de 90 dias desde sua criação em Chamados. Persistir identificador e instante na mesma transação de criação da intenção apta a processamento; uma descrição provisória ainda sem produto não constitui operação de estoque pronta e não inicia por si só essa janela.
+2. Usar um identificador que inclua esse instante de forma imutável. SupriTI valida o formato e calcula a validade a partir dele, sem confiar em uma data de reenvio fornecida separadamente. O formato e a tolerância de relógio serão explicitados no protocolo.
+3. Toda tentativa preserva chave, instante e conteúdo da operação. Proibir renovar a validade ou gerar outra chave automaticamente para recuperar uma operação vencida ou de resultado desconhecido.
+4. Depois do limite, recusar nova execução da operação como vencida, mesmo que seu registro detalhado de idempotência já tenha sido removido. Preservar a pendência para revisão humana, sem declarar ausência de efeito, sucesso ou liberação de reserva.
+5. Não limpar o detalhe necessário à comparação de repetições enquanto a operação ainda puder ser aceita, incluindo a margem exigida pela validação de relógios. A limpeza posterior não remove movimentações oficiais nem sua rastreabilidade e não resolve pendências desconhecidas.
+6. O prazo vale por operação, não por chamado ou reserva. Uma reserva confirmada continua sem expiração automática; uma intenção posterior legítima de consumir ou liberar essa reserva possui sua própria chave e prazo. Isso não autoriza substituir uma operação anterior ainda incerta por outra.
+
+O autor aprovou a consolidação de validade e retenção e solicitou explicitar onde os técnicos acompanham falhas que ultrapassam 90 dias. A resolução operacional dessas pendências e as especificações concretas do protocolo continuam no detalhamento técnico.
+
+### Operações vencidas — registro persistente na seção de pendências
+
+O vencimento é um bloqueio de nova execução automática, não uma solução da falha. A seção independente de pendências já prevista é o local de acompanhamento das operações vencidas, inclusive quando o chamado estiver fechado ou cancelado. Não depender da notificação de 30 dias nem exigir reabrir o chamado para consultar a falha.
+
+Registrar a situação “Prazo de operação vencido — regularização necessária”, vinculada ao chamado, item e chave original. Mostrar tipo da operação, material e quantidade, criação e vencimento, última tentativa e falha conhecida e se existe efeito confirmado ou resultado ainda desconhecido. Não apresentar ausência de resultado como ausência comprovada de movimentação.
+
+Preservar esse registro e seu histórico enquanto não houver regularização comprovada, independentemente dos 90 dias e da limpeza de detalhes de idempotência no SupriTI. Não remover uma pendência não resolvida por prazo, por leitura de notificação ou por encerramento do chamado. O acompanhamento permanece nos registros próprios dos serviços responsáveis, acessados pelas APIs já definidas, sem leitura direta de tabelas entre serviços.
+
+Aplicar as permissões já aprovadas: técnicos com acesso vigente ao chamado podem consultar; consulta não concede autorização para movimentar estoque ou tratar suspensão administrativa. A equipe precisa distinguir a pendência vencida das tarefas elegíveis a tentativa automática, sem oferecer simples reenvio de operação expirada.
+
+A regularização deve preservar a chave original e registrar quem tratou o caso, quando, a evidência do resultado e eventual operação corretiva vinculada. Não permitir encerrar a pendência apenas como “lida” ou “ignorada”. O procedimento de reconciliação após vencimento, a autorização específica para concluir esse tratamento e eventual destaque ou escalonamento proativo ainda precisam ser definidos. O autor aprovou o local de acompanhamento e a permanência da pendência até regularização comprovada.
+
+### Regularização de operação vencida — assistida por Chamados
+
+Antes de qualquer nova movimentação, conferir os registros oficiais do SupriTI vinculados à operação original. Se o efeito já ocorreu, reconciliar a pendência com essa evidência sem executar novamente. Se continuar desconhecido, manter bloqueio. Uma conclusão de inexistência de efeito precisa considerar também chamadas antigas em andamento; não basta não encontrar um registro em uma consulta.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Regularização assistida por Chamados | Criar ação explícita de regularização. Após comprovar que a operação anterior não produziu efeito e não pode mais produzi-lo, uma pessoa autorizada confirma uma nova operação vinculada à original, com nova chave e prazo. Se o efeito já existir, apenas reconciliar. | Mantém execução e rastreabilidade no fluxo de integração, mas exige protocolo adicional no SupriTI para excluir efeitos antigos e controlar a substituição. Não é reenvio automático nem simples troca de chave. |
+| B — Regularização operacional no SupriTI | A equipe autorizada confere e regulariza o estoque diretamente no SupriTI; Chamados registra a referência oficial e encerra a pendência somente após verificar o resultado correspondente. | Evita criar um fluxo de substituição de operação vencida na integração. Exige procedimento manual no SupriTI capaz de tratar corretamente reserva, consumo e devolução, sem usar uma saída ou ajuste incompatível com a reserva existente. |
+
+Em ambas as opções, preservar a operação original, a justificativa, o responsável e o resultado verificável. Não permitir encerrar por simples reconhecimento do aviso.
+
+O autor escolheu a opção A. Implementar regularização assistida em Chamados, consultando o resultado oficial no SupriTI. Se o efeito original estiver confirmado, reconciliar sem nova movimentação. Se houver prova de que não ocorreu e não pode ocorrer posteriormente, permitir confirmação humana de uma operação substituta vinculada à original, com chave e prazo próprios. Se houver incerteza, manter a pendência bloqueada.
+
+O contrato de regularização no SupriTI deve coordenar o bloqueio definitivo da execução original com a verificação de resultado, usando a mesma exclusão transacional das chamadas de estoque. Se uma chamada original ainda puder concluir, não autorizar a substituição. Preservar vínculo único de substituição para impedir duas novas operações concorrentes para a mesma intenção. Se a resposta da regularização se perder, consultar seu resultado antes de repetir; não emitir outra substituta por incerteza. Os registros necessários para impedir execução antiga e substituições duplicadas não podem ser apagados apenas porque o detalhe de idempotência venceu; sua representação e retenção serão especificadas no protocolo.
+
+### Autorização para regularizar operação vencida — gestão de pendências de materiais
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Permissão de estoque e reservas | Com acesso vigente ao chamado, quem possui essa concessão pode conduzir a regularização e confirmar a substituição permitida pelo protocolo. | Mantém a recuperação com a equipe que opera materiais. Amplia a concessão para decisões excepcionais sobre operações vencidas. |
+| B — Permissão de gestão de pendências de materiais | Com acesso vigente ao chamado, exigir essa concessão para concluir a regularização e confirmar a substituição. | Concentra o tratamento excepcional em quem administra pendências. Quem opera materiais sem essa concessão precisa de apoio após o vencimento. |
+
+Em ambas as opções, exigir conta ativa, sessão válida, justificativa e validação no servidor; preservar histórico e verificações de estoque. Nenhuma das concessões contorna suspensão administrativa por suspeita: sua liberação continua sujeita ao fluxo próprio.
+
+O autor escolheu a opção B. Conduzir e concluir a regularização de operação vencida, incluindo confirmar substituição permitida pelo protocolo, exige gestão de pendências de materiais e acesso vigente ao chamado. Estoque e reservas, isoladamente, não autoriza esse tratamento excepcional. Essa decisão complementa a matriz aprovada.
+
+### Operações vencidas e regularização — consolidação para aprovação
+
+1. Manter a falha na seção independente de pendências, inclusive para chamados fechados ou cancelados, com indicação de vencimento, operação original, item, última falha e situação conhecida do efeito. A retenção de notificações ou detalhes de idempotência não apaga a pendência.
+2. Técnicos com acesso vigente ao chamado podem consultar. Para conduzir e concluir a regularização, exigir conta ativa, sessão válida, acesso vigente ao chamado e gestão de pendências de materiais, com validação no servidor e justificativa registrada.
+3. Consultar o resultado oficial da operação original no SupriTI. Se o efeito estiver confirmado, reconciliar o registro sem nova movimentação. Se o resultado continuar desconhecido ou existir chamada capaz de concluir, manter o bloqueio.
+4. Antes de permitir substituição, o SupriTI confirma atomicamente ausência de efeito e impedimento definitivo de execução original. A coordenação usa a mesma proteção transacional das movimentações para impedir corrida com chamadas antigas.
+5. A pessoa autorizada confirma explicitamente a operação substituta, vinculada à original, com nova chave e prazo de 90 dias desde a criação. Preservar a intenção vigente e revalidar produto, condição, quantidade, saldo e reserva aplicáveis. Não renovar operações automaticamente.
+6. Garantir uma única substituição direta por operação original e recuperar pelo vínculo persistido quando houver perda de resposta. Uma substituta que também vença exige nova regularização explícita, preservando toda a cadeia; não criar ramos concorrentes ou repetir efeitos já confirmados.
+7. Preservar autoria, datas, justificativa, bloqueio da original, cadeia de substituições e resultados oficiais. Não remover os registros de controle necessários à exclusão e à recuperação pela limpeza do detalhe de idempotência. Seu formato e retenção serão explicitados no protocolo.
+8. Encerrar a pendência original como regularizada somente após resultado verificável. Criar ou receber uma substituta não comprova sua execução; manter o acompanhamento da regularização enquanto seu efeito estiver pendente. Não permitir encerrar como apenas lida ou ignorada.
+
+O autor aprovou esta consolidação. Não libera suspensões administrativas por suspeita nem concede correção livre de saldo à integração.
+
+### Autenticação entre os três serviços internos — tokens pela implantação
+
+Atendimento, Materiais e Inventário já se comunicam por HTTP/JSON, com escrita exclusiva nas tabelas próprias. Os prazos de Atendimento para Materiais e de Materiais para SupriTI já estão definidos; não precisam ser escolhidos novamente. Falta autenticar chamadas internas para impedir que o simples acesso à rede permita executar operações.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Tokens internos administrados pela implantação | Identificar cada serviço remetente por credencial secreta validada pelo destinatário e restringir as operações permitidas. Usar credenciais separadas da integração SupriTI, mantidas somente nos backends. | Reaproveita o mecanismo escolhido para a integração externa e dispensa autoridade de certificados própria. No HTTP interno aprovado, os tokens trafegam sem criptografia; a implantação precisa restringir efetivamente acesso à rede dos serviços. |
+| B — Certificados de cliente entre serviços | Autenticar serviço remetente e destinatário com TLS mútuo, limitando operações por identidade do certificado. | Autentica e cifra o tráfego interno. Altera a escolha anterior de transporte HTTP interno e exige emissão, distribuição, renovação e revogação de certificados. |
+
+Em ambas as opções, não compartilhar a credencial do SupriTI, não expor segredos ao navegador, validar a origem no backend e preservar a autorização humana da intenção original. A identidade de serviço não autoriza acesso direto a tabelas de outro serviço nem dispensa as validações de negócio.
+
+O autor escolheu a opção A. Usar tokens internos administrados pela implantação para autenticar chamadas entre Atendimento, Materiais e Inventário, mantendo o HTTP interno já aprovado. Identificar o remetente pela credencial validada e aplicar restrições de operações no destinatário. Não reutilizar a credencial de integração com o SupriTI.
+
+### Comunicação interna autenticada — consolidação para aprovação
+
+1. Manter credenciais de serviço somente nos backends, fornecidas pela implantação e ausentes do navegador, repositório e logs. O operador administra substituição e revogação; a configuração concreta será enumerada no plano de implantação.
+2. Validar a credencial antes de aceitar uma chamada protegida e identificar o serviço remetente sem confiar em um nome declarado no corpo da mensagem. Ausência, invalidade ou revogação não permite executar a operação.
+3. Restringir cada remetente às operações do fluxo aprovado: Atendimento encaminha intenções a Materiais e consulta ou solicita operações de Inventário; Materiais e Inventário encaminham avisos pelas APIs de Atendimento. O contrato detalhado enumerará as rotas e sentidos necessários, sem liberar administração genérica por possuir token.
+4. Preservar os limites entre serviços: somente o proprietário acessa suas tabelas e filas. Identidade de serviço não contorna autorização humana, estado do chamado, validações de estoque ou condições específicas das operações.
+5. Restringir efetivamente o acesso às interfaces internas na implantação. O tráfego HTTP não cifra credenciais; não publicar essas portas como APIs públicas nem encaminhar tokens de serviço ao navegador. O acesso do navegador continua pelas APIs autorizadas no proxy do projeto.
+6. Manter os limites já escolhidos para chamadas da fila: Atendimento para Materiais, conexão de 3 segundos e total de 10; Materiais para SupriTI, conexão de 5 segundos e total de 20. Falhas de autenticação não são sucesso nem autorização para descartar pendências.
+
+O autor aprovou esta consolidação. A configuração concreta das credenciais, das interfaces de rede e dos contratos de API continua no detalhamento de implementação.
+
+### Associação entre computador cadastrado e agente Wazuh — sugestão com confirmação humana
+
+Inventário deve relacionar os dados recebidos do Wazuh a um computador cadastrado antes de apresentar alterações em seu histórico. Uma correspondência por nome não comprova identidade física; nomes podem mudar ou ser reutilizados. A identificação concreta disponível na instalação do Wazuh ainda precisa ser verificada no contrato externo.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Associação manual | Uma pessoa autorizada seleciona explicitamente o computador e a referência do agente na instalação Wazuh. Preservar a associação e seu histórico. | Evita associação automática baseada apenas em nomes, mas exige trabalho inicial e revisão quando o agente for substituído ou reinstalado. |
+| B — Sugestão por hostname, com confirmação humana | Inventário sugere correspondências por hostname sem gravar automaticamente; uma pessoa autorizada confere e confirma o vínculo. Divergência ou ambiguidade continua pendente. | Reduz a procura manual quando os nomes correspondem. Exige lógica de sugestões e conferência para nomes reutilizados, diferentes ou duplicados. |
+| C — Associação automática por hostname único | Associar quando existir correspondência única de hostname entre os registros elegíveis; deixar ambiguidades para tratamento manual e registrar a origem automática. | Reduz trabalho inicial, mas pode vincular equipamentos distintos quando um nome for reutilizado. Unicidade no momento da consulta não comprova identidade física. |
+
+Em todas as opções, não vincular um novo agente silenciosamente sobre um vínculo existente nem comparar inventários de identidades diferentes como se fossem alterações do mesmo equipamento. Regras de autorização, cardinalidade e substituição serão definidas após a escolha.
+
+O autor escolheu a opção B. Inventário sugere correspondências por hostname e somente grava o vínculo após confirmação humana. Divergências e ambiguidades não produzem associação automática; permitir seleção manual para os casos sem sugestão adequada. Preservar o histórico e a origem da associação.
+
+### Gestão do vínculo com agente Wazuh — administração de cadastros
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Administração de cadastros | Exigir acesso ao computador e a concessão já existente de administrar cadastros para confirmar, corrigir ou remover o vínculo com o agente. | Mantém a associação com quem administra os registros dos ativos, sem criar concessão adicional. Não permite delegar apenas a integração Wazuh sem administração de cadastros. |
+| B — Permissão específica de vínculos Wazuh | Exigir acesso ao computador e uma concessão própria para confirmar, corrigir ou remover o vínculo. | Permite delegar a associação sem conceder administração dos cadastros. Acrescenta uma concessão à matriz e exige configurá-la nos grupos. |
+
+Em ambas as opções, exigir conta ativa, sessão válida e validação no servidor; registrar autor, instante, vínculo anterior e novo. A autorização não permite editar dados na instalação Wazuh nem altera o cadastro do agente externo.
+
+O autor escolheu a opção A. Confirmar, corrigir ou remover vínculos com agentes Wazuh exige acesso ao computador e administração de cadastros. Não criar concessão adicional. Preservar histórico, autoria e instante de cada alteração, com validação no servidor. Essa decisão complementa a matriz aprovada.
+
+### Cardinalidade e substituição do agente Wazuh — alternativas anteriores à decisão por hostname
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Um vínculo atual por computador e por agente | Cada computador tem no máximo um agente atual e cada agente, identificado junto da instalação Wazuh, corresponde a no máximo um computador atual. Substituir encerra o vínculo anterior e cria outro após confirmação humana, sem apagar histórico. | Evita atribuir uma coleta simultaneamente a vários computadores. Reinstalações ou transições exigem escolher explicitamente qual agente passa a ser o atual. |
+| B — Vários agentes atuais por computador | Permitir mais de um agente no computador, mantendo cada agente associado a um único computador, e escolher explicitamente qual fornece a comparação de hardware. | Acomoda transições com vínculos simultâneos, mas exige administrar agentes secundários e a fonte de referência; sem essa escolha, não há comparação única confiável. |
+
+Em ambas as opções, não comparar automaticamente a última coleta do agente anterior com a primeira do substituto como se a diferença comprovasse alteração de hardware. Preservar as referências antigas e o histórico das associações. O autor substituiu esse enquadramento pela decisão de identidade por hostname descrita abaixo; não interpretar as alternativas como escolha aprovada de cardinalidade.
+
+### Histórico contínuo por hostname — decisão do autor
+
+O autor definiu que o hostname é o identificador do computador para continuidade do histórico. Se um computador for desativado e outro assumir o mesmo hostname, o novo computador e seu agente passam a ter acesso ao histórico desse hostname. O autor confirmou explicitamente que deseja um único histórico por hostname, com registro das substituições para distinguir os equipamentos físicos.
+
+Essa decisão altera o enquadramento anterior de histórico isolado por equipamento físico. O histórico do hostname representa continuidade lógica e não prova que todos os atendimentos, materiais ou inventários se referem à mesma máquina física. Identificar em cada período qual computador cadastrado e qual agente estavam associados, preservando datas, autoria e eventos de substituição. Não reescrever a autoria ou os vínculos originais de chamados, consumos e intervenções anteriores, nem duplicá-los como operações do novo equipamento.
+
+Manter a confirmação humana do vínculo sugerido por hostname e a autorização de administração de cadastros com acesso ao computador. Um hostname coincidente permite localizar o histórico, mas não autoriza substituir silenciosamente o agente atual. Consultas continuam respeitando as permissões vigentes, sem conceder acesso aos chamados anteriores apenas por herdar a continuidade do hostname.
+
+Na substituição confirmada, registrar o fim do período anterior e o início do novo, sem apresentar a diferença entre máquinas como manutenção comprovada ou como mudança não autorizada. A primeira coleta válida do novo período serve de referência para suas comparações futuras; manter os inventários e as alterações históricas identificados pelo período ao qual pertencem.
+
+A definição do hostname como identidade não resolve ainda normalização do nome, nomes repetidos entre ambientes ou múltiplos agentes simultâneos. Essas condições precisam de regras explícitas antes de concluir o modelo.
+
+### Renomeação do computador — seguir o histórico do novo hostname
+
+O autor escolheu seguir o novo nome, sem transferir a continuidade do anterior. Quando um computador muda de hostname, ele passa a usar o histórico correspondente ao novo hostname; o histórico do nome anterior permanece separado. Se o novo hostname já tiver histórico, seguir a regra de continuidade desse nome, identificando o novo período e a mudança, sem mesclar os dois históricos ou reatribuir chamados e movimentações anteriores.
+
+Registrar a renomeação e preservar a referência entre os períodos para rastreabilidade, sem tratar essa referência como transferência de histórico. A confirmação do vínculo do agente permanece humana e exige a autorização já definida. Não atribuir automaticamente uma alteração observada no nome do agente a uma renomeação confirmada do computador.
+
+### Alcance de unicidade do hostname — todo o sistema
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Hostname único em todo o sistema | Um nome identifica uma única linha histórica, independentemente de setor ou instalação Wazuh. Reutilização sucessiva herda esse histórico; duplicidades simultâneas exigem regularização antes de confirmar o vínculo. | Mantém a identidade baseada apenas no hostname, mas não acomoda máquinas distintas usando o mesmo nome simultaneamente. |
+| B — Hostname único por ambiente cadastrado | A identidade histórica é a combinação de ambiente e hostname; nomes iguais em ambientes diferentes têm históricos separados. | Acomoda ambientes com nomes repetidos, mas exige cadastrar e selecionar o ambiente, além de definir quando uma mudança de ambiente inicia outra identidade. |
+
+Em ambas as opções, não mesclar silenciosamente registros simultâneos incompatíveis nem usar setor como prova de identidade. Esta escolha trata do alcance do nome e não define ainda sua normalização.
+
+O autor escolheu a opção A. O hostname é único em todo o sistema, identificando uma linha histórica sem segmentação por ambiente ou setor. A reutilização sucessiva mantém o histórico; duplicidades simultâneas entre computadores distintos impedem confirmar uma associação incompatível até regularização.
+
+### Identidade por hostname e vínculos Wazuh — consolidação para aprovação
+
+1. Manter um histórico lógico por hostname único em todo o sistema. Substituir fisicamente um computador mantendo o hostname preserva a continuidade desse histórico, distinguindo os períodos de cada equipamento e agente.
+2. Inventário sugere agentes por hostname; a sugestão não grava vínculo. Confirmar, corrigir ou remover exige conta ativa, sessão válida, acesso ao computador e administração de cadastros, com validação no servidor.
+3. Registrar substituições de computador ou agente com autoria, instante e referências anterior e nova, preservando o histórico dos períodos. Não substituir silenciosamente o vínculo vigente por coincidência de nome.
+4. Não reatribuir chamados, intervenções ou consumos antigos ao novo equipamento. A continuidade permite consultar o histórico lógico, respeitando as permissões de cada dado e chamado, sem duplicar movimentações.
+5. Na renomeação confirmada, o computador segue o histórico do novo hostname. O nome anterior mantém sua história separada; registrar a mudança e referências entre períodos sem mesclar os históricos.
+6. Não interpretar diferenças entre o último inventário de uma máquina e o primeiro de sua substituta como manutenção ou alteração não autorizada. Iniciar referência de comparação no primeiro inventário válido do novo período.
+7. Impedir confirmação de associações que atribuam simultaneamente o mesmo hostname a computadores físicos distintos, exigindo regularização. Preservar evidências do conflito e não escolher automaticamente um equipamento pelo setor.
+
+O autor aprovou esta consolidação. A normalização concreta do hostname, o tratamento de mais de um agente para o mesmo equipamento e a verificação dos identificadores fornecidos pela instalação Wazuh continuam no detalhamento do contrato.
+
+### Comparação de hardware após dias sem coleta — último inventário válido
+
+A comparação diária não pode tratar falta de inventário como ausência de alteração. A referência sempre pertence ao mesmo período confirmado de equipamento e agente; uma substituição inicia nova referência conforme o bloco aprovado.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Comparar com o último inventário válido | Ao receber nova coleta válida após uma lacuna, comparar com a última referência válida do mesmo período. Registrar as datas das duas coletas e o intervalo sem observação. | Permite detectar diferenças acumuladas, sem afirmar em qual dia ocorreram. Não detecta alterações revertidas entre as duas observações. |
+| B — Reiniciar a referência após lacuna diária | Se faltar coleta válida de um dia, usar a próxima coleta válida apenas como nova referência e retomar comparações nas seguintes. Preservar o registro da lacuna e as referências anteriores conforme a retenção. | Evita apresentar uma diferença acumulada como resultado de um único dia, mas deixa de detectar diferenças entre a referência anterior e a primeira coleta após a lacuna. |
+
+Em ambas as opções, a primeira coleta válida de um período apenas estabelece referência; coleta inválida ou indisponível não substitui referência válida nem comprova ausência de alteração. A validade dos dados e os componentes comparados ainda serão definidos.
+
+O autor escolheu a opção A. Comparar a nova coleta válida com o último inventário válido do mesmo período confirmado de equipamento e agente, mesmo após dias sem observação. Preservar as datas das coletas e explicitar o intervalo. Não atribuir a diferença a um dia específico nem inferir ausência de mudanças revertidas durante a lacuna.
+
+### Componentes da comparação inicial de hardware — memória, discos e processador
+
+As opções definem o escopo desejado; os campos realmente disponíveis e sua qualidade precisam ser verificados na instalação Wazuh antes de fechar o contrato externo. Não pressupor que o inventário forneça identificação individual de módulos de memória ou todos os números de série.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Memória e discos | Comparar capacidade de memória e características dos discos físicos efetivamente disponíveis, preservando identidade e capacidade quando informadas. | Foca peças comuns de manutenção. Não detecta por esse mecanismo mudanças de processador, placa ou rede. |
+| B — Memória, discos e processador | Acrescentar características estáveis de identificação do processador às comparações da opção A. | Abrange também substituição de CPU, sem ampliar o escopo a interfaces de rede ou placa-mãe. Exige distinguir mudanças reais de diferenças de representação. |
+| C — Memória, discos, processador, placa-mãe e interfaces de rede | Comparar também os dados disponíveis de placa e interfaces físicas. | Amplia cobertura, mas exige mais normalização e distinção de interfaces virtuais, campos ausentes e identificadores instáveis para evitar falsos avisos. |
+
+Em todas as opções, não incluir software, processos ou periféricos temporários por consequência da escolha. Dados ausentes ou coleta incompleta não podem ser interpretados automaticamente como remoção física.
+
+O autor escolheu a opção B: memória, discos e processador. Também perguntou sobre incluir placa de vídeo; a inclusão ainda depende da escolha do caminho de coleta, sem presumir suporte nativo no inventário disponível.
+
+### Placa de vídeo — melhoria futura, fora da entrega inicial
+
+A documentação oficial consultada em 2026-12-01 não lista GPU entre os campos do inventário de hardware padrão do Syscollector. Isso não comprova a configuração da instalação real. O Wazuh documenta coleta de saída de comandos e scripts nos endpoints; esse mecanismo oferece um caminho para coleta complementar, que precisa ser implementado e validado antes de prometer comparação de GPU.
+
+- [Campos de inventário documentados](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/available-inventory-fields.html).
+- [Configuração de coleta por comandos](https://documentation.wazuh.com/current/user-manual/capabilities/command-monitoring/configuration.html).
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Incluir GPU com coleta complementar | Acrescentar ao escopo uma coleta específica da placa de vídeo, encaminhada pelo Wazuh e consumida por Inventário, com configuração nos endpoints e interpretação dos dados. | Atende à comparação de GPU, mas amplia implantação, testes e contrato externo; identificar campos disponíveis e diferenciar placa física, vídeo integrado e adaptadores virtuais. |
+| B — Reservar GPU para etapa posterior | Manter a entrega inicial em memória, discos e processador e registrar GPU como melhoria futura. | Evita ampliar a coleta nesta etapa, mas não permite detectar trocas de placa de vídeo inicialmente. |
+
+Não inferir remoção de GPU por falha ou ausência da coleta. O autor escolheu a opção B: deixar a placa de vídeo para uma etapa posterior. Não incluir coleta complementar de GPU, scripts de endpoint ou comparação de vídeo na implementação inicial. Preservar a possibilidade como melhoria futura, sem tratá-la como dependência da entrega atual.
+
+### Comparação inicial de hardware — consolidação para aprovação
+
+1. Comparar diariamente memória, discos e processador conforme os campos efetivamente disponíveis e validados na instalação Wazuh. Não incluir GPU, placa-mãe, interfaces de rede ou software por consequência deste bloco. Verificar especialmente quais dados de discos físicos a instalação fornece; ocupação de sistema de arquivos não equivale a identificação de disco físico.
+2. A primeira coleta válida de um período confirmado de computador e agente estabelece referência. Coletas seguintes são comparadas com a última referência válida desse mesmo período, inclusive após dias sem coleta.
+3. Registrar as datas das duas observações e o intervalo sem coleta válida. Apresentar diferenças como observadas entre esses instantes, sem afirmar o momento exato da alteração ou que mudanças revertidas no intervalo seriam detectadas.
+4. Não substituir referência válida por resposta indisponível, inválida, incompleta ou repetição de uma coleta antiga. Dados ausentes não comprovam remoção de componente, e resposta recebida hoje não comprova coleta nova hoje.
+5. Distinguir substituição confirmada de equipamento ou agente de diferença de hardware dentro do mesmo período. Iniciar nova referência na substituição e preservar os períodos anteriores no histórico do hostname.
+6. Uma diferença é evidência de dados observados, sem comprovar autorização, diagnóstico, manutenção ou consumo de material. Não associar automaticamente uma mudança a um chamado somente por proximidade temporal.
+
+O autor aprovou esta consolidação. Horário da comparação, critérios concretos de validade e normalização, acesso ao Wazuh e retenção de referências e diferenças continuam no detalhamento técnico.
+
+### Horário da comparação diária de hardware — 23h30
+
+O escopo prevê comparação ao final do dia. As opções usam o fuso America/Sao_Paulo, em agenda distinta do backup local já definido para 02h. O horário de consulta não altera o instante real de coleta informado pela fonte nem garante que o Wazuh tenha coletado todos os computadores naquele dia.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — 23h30 do próprio dia | Iniciar diariamente a comparação às 23h30, usando as últimas coletas válidas disponíveis. | Mantém a execução antes da virada do dia. Coletas posteriores ao processamento ficam para a execução seguinte. |
+| B — 01h do dia seguinte | Iniciar diariamente às 01h e registrar a execução como fechamento do dia anterior, preservando os instantes reais das coletas comparadas. | Dá margem para dados recebidos após a virada do dia, mas disponibiliza o resultado mais tarde. Execução prolongada ainda precisa respeitar a pausa de gravações do backup. |
+
+Nenhuma opção garante ausência de sobreposição apenas pela agenda: a execução deve respeitar o mecanismo de pausa de backup ainda a detalhar. Recuperação de execução perdida e processamento por equipamento continuam sujeitos ao contrato de tarefas.
+
+O autor escolheu a opção A. Iniciar a comparação diariamente às 23h30 no fuso America/Sao_Paulo, usando as últimas coletas válidas disponíveis e preservando seus instantes reais. Coletas posteriores ao processamento entram na execução seguinte; não apresentar o horário da rotina como horário da mudança física.
+
+### Retenção do histórico de diferenças de hardware — por prazo definido
+
+O projeto não copia integralmente os inventários e logs brutos do Wazuh. Preservar a última referência válida necessária à comparação, mesmo após lacunas prolongadas; as opções abaixo tratam do histórico resumido de diferenças detectadas, com valores anterior e novo, datas das observações e período do hostname.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Histórico resumido sem exclusão automática | Manter as diferenças detectadas sem limpeza automática por idade nesta etapa; substituir referências de comparação apenas após processamento válido, preservando a evidência necessária às diferenças. | Mantém continuidade para consultas antigas e exige planejar crescimento dos registros resumidos. Não implica guardar todo inventário bruto. |
+| B — Histórico resumido por prazo definido | Manter diferenças por prazo a escolher e excluir as vencidas, preservando a referência atual e controles necessários ao processamento. | Limita o volume histórico, mas consultas antigas perdem detalhes das mudanças após o prazo e precisam mostrar essa limitação. A retenção de eventos vinculados a chamados precisa ser definida antes da limpeza. |
+
+Em ambas as opções, não apagar a única referência válida apenas por idade nem confundir retenção de anexos com histórico de hardware. Preservar eventos de substituição e renomeação necessários para distinguir períodos do hostname.
+
+O autor escolheu a opção B: retenção do histórico resumido de diferenças por prazo definido. A duração e o tratamento das evidências vinculadas a chamados ainda precisam ser escolhidos. A limpeza não pode remover a referência atual necessária à comparação nem os eventos de identidade necessários à interpretação do histórico.
+
+### Prazo de retenção das diferenças de hardware — 90 dias
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — 90 dias | Conservar o resumo de cada diferença por 90 dias desde seu registro. | Menor período de armazenamento, com perda mais rápida do detalhe para investigar mudanças antigas. Não herda regras de operações de estoque por coincidir com seu prazo. |
+| B — 365 dias | Conservar o resumo de cada diferença por 365 dias desde seu registro. | Permite investigação durante aproximadamente um ano, com mais registros que a alternativa de 90 dias. |
+| C — 730 dias | Conservar o resumo de cada diferença por 730 dias desde seu registro. | Amplia o período de consulta para aproximadamente dois anos, com maior volume de histórico resumido. |
+
+O prazo não é estimativa de capacidade medida e não define retenção dos dados na instalação Wazuh. A proteção de evidências vinculadas a chamados será decidida separadamente antes da limpeza.
+
+O autor escolheu a opção A: conservar o histórico resumido de diferenças por 90 dias desde o registro de cada diferença. Depois desse prazo, o detalhe fica sujeito à limpeza, respeitando a referência válida, os eventos de identidade e a regra de evidências vinculadas a chamados ainda a definir.
+
+### Evidência de diferença vinculada a chamado — preservar evento no Inventário
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Preservar resumo no chamado | No vínculo confirmado, registrar no histórico do chamado uma cópia do resumo da diferença, com valores comparados, datas das observações, hostname e período de equipamento e agente. A limpeza de Inventário não remove esse registro. | Preserva evidência do atendimento sem manter indefinidamente todos os eventos de Inventário. Exige persistir o resumo no chamado pela API de Atendimento e manter rastreabilidade da origem. |
+| B — Proteger o evento vinculado em Inventário | Não excluir por prazo as diferenças que estiverem vinculadas a chamados; o chamado mantém a referência e consulta o evento pela API de Inventário. | Mantém a evidência em uma fonte, mas cria exceção à retenção de 90 dias e faz a consulta do detalhe depender da disponibilidade e autorização de Inventário. |
+
+Em ambas as opções, não associar automaticamente uma diferença a chamado por proximidade de datas. O vínculo e sua justificativa não comprovam que o atendimento causou a mudança. A autorização e o procedimento desse vínculo serão detalhados antes da implementação.
+
+O autor escolheu a opção B. Proteger da exclusão automática por prazo os eventos de diferença vinculados a chamados. O chamado mantém a referência ao evento e consulta seu detalhe pela API de Inventário, respeitando as autorizações vigentes. Não copiar automaticamente o resumo como fonte independente em Atendimento. A consulta do detalhe depende da disponibilidade de Inventário e deve indicar indisponibilidade, sem apresentar o evento como inexistente.
+
+### Agenda e retenção de diferenças de hardware — consolidação para aprovação
+
+1. Iniciar a comparação diariamente às 23h30 em America/Sao_Paulo. Preservar os instantes reais das coletas e respeitar a pausa de gravações do backup, mesmo se uma execução se prolongar.
+2. Reter o histórico resumido de diferenças por 90 dias desde o registro de cada evento, sem replicar todo o histórico bruto do Wazuh. Mostrar a limitação de retenção nas consultas históricas; ausência de eventos após limpeza não comprova ausência de alterações.
+3. Preservar a última referência válida necessária às comparações, mesmo após lacunas prolongadas, e os eventos de substituição ou renomeação necessários para distinguir os períodos do hostname.
+4. Eventos vinculados a chamados ficam protegidos da limpeza automática por prazo. O vínculo não expira pelo fechamento ou cancelamento do chamado. Preservar dados e referências necessários à interpretação da evidência, sem exigir retenção de todo o inventário bruto.
+5. O chamado referencia o evento mantido em Inventário e consulta seu detalhe pela API autorizada. Indisponibilidade não elimina o vínculo nem é exibida como ausência de evento. A referência não concede acesso adicional ao ativo ou ao chamado.
+6. Coordenar a criação de vínculo e a limpeza no serviço proprietário para não confirmar vínculo a evento já removido nem excluir evento protegido. Enquanto essa coordenação não estiver especificada, não tratar a limpeza como implementação concluída.
+
+O autor aprovou esta consolidação. Autorizações e procedimento de vínculo entre diferença e chamado, tratamento de retirada desse vínculo e detalhes de execução e limpeza continuam no plano técnico.
+
+### Vínculo entre diferença de hardware e chamado — registro técnico e fechamento
+
+O vínculo registra uma relação documentada, sem afirmar automaticamente que o atendimento causou a mudança. Além de permitir consulta da evidência, ele protege o evento da limpeza de 90 dias. Exigir acesso vigente ao chamado e ao ativo/evento e seleção explícita; não vincular por mera proximidade temporal.
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Registro técnico e fechamento | Permitir a criação do vínculo a quem possui essa concessão, além dos acessos ao chamado e à evidência. Registrar justificativa e autoria. | Permite à equipe que documenta o atendimento registrar a relação com a mudança observada, sem exigir administração dos cadastros. Amplia seu alcance para proteger evidência em Inventário. |
+| B — Administração de cadastros | Permitir a criação do vínculo a quem possui essa concessão, além dos acessos ao chamado e à evidência. Registrar justificativa e autoria. | Concentra os vínculos de evidência com quem administra ativos e associações Wazuh. Quem documenta o atendimento sem essa concessão precisa de apoio para vincular a diferença. |
+
+Em ambas as opções, verificar conta ativa, sessão e autorizações no servidor e preservar o evento original. A retirada ou correção posterior do vínculo e seus efeitos sobre retenção ainda serão definidos.
+
+O autor escolheu a opção A. Criar o vínculo exige registro técnico e fechamento, acesso vigente ao chamado e ao ativo/evento, conta ativa e sessão válida. Registrar seleção explícita, justificativa, autoria e instante; não inferir causalidade ou autorização da mudança pela existência do vínculo. Essa decisão complementa a matriz aprovada.
+
+### Correção de vínculo entre diferença e chamado — decisão pendente
+
+| Opção | Funcionamento | Compromisso e limite |
+| --- | --- | --- |
+| A — Retirar vínculo ativo com histórico | A mesma autorização de criação permite retirar o vínculo, com motivo e histórico. Se não restar outro vínculo ativo, o evento volta à regra de 90 dias desde seu registro original; se o prazo já tiver vencido, fica elegível à limpeza, preservando a trilha de que o vínculo foi retirado. | Corrige vínculos indevidos sem preservar todos os detalhes da evidência indefinidamente. O evento original pode deixar de estar disponível após a limpeza; a interface deve distinguir isso da inexistência de vínculo anterior. |
+| B — Invalidar vínculo mantendo evidência | A mesma autorização permite marcar o vínculo como incorreto, com motivo e histórico, sem exclusão. Mesmo após a invalidação, o evento continua protegido da limpeza por ter sido usado como evidência. | Preserva o conteúdo necessário à revisão do erro e sua correção. Eventos vinculados por engano também ficam retidos além dos 90 dias. |
+
+Em ambas as opções, validar acessos e concessão no servidor, preservar autoria e motivo e permitir criar separadamente o vínculo com a evidência adequada. Não reescrever o evento nem transformar a correção em alteração dos dados de hardware. Nenhuma opção foi escolhida.
 
 ## Referências
 
